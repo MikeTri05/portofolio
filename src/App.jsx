@@ -647,7 +647,6 @@ export default function App() {
           ))}
         </div>
       </header>
-
       <main id="top">
         <section className="hero">
           <div className="hero-text">
