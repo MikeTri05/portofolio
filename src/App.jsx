@@ -36,23 +36,33 @@ const T = {
       name: "DompetKu",
       sub: "An offline-first personal finance tracker for everyday spending",
       link: "https://github.com/MikeTri05/dompetku",
+      bg: "var(--mint)",
+      screen: { src: "/projects/dompetku-dashboard.png", alt: "DompetKu dashboard screen", ratio: "390/844" },
+      splash: { bg: "#E3EFEC", logo: "/projects/dompetku-icon.png" },
+      icon: { src: "/projects/dompetku-icon.png", size: "cover", pos: "center" },
+      desc: "An offline-first finance tracker with a balance dashboard, spending by category, and 6-month trends. No account needed.",
+      tech: ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "fl_chart"],
+      status: "In active development",
       rows: [
         ["Problem", "Keeping track of daily income and expenses is tedious, and most apps need an account or an internet connection."],
         ["Solution", "A monthly tracker that works fully offline: a balance dashboard, spending by category, a 6-month trend chart, history with filters and swipe-to-delete with undo, and custom categories."],
-        ["Tech", "Flutter, Dart, Riverpod, Drift (SQLite), fl_chart"],
-        ["Status", "In active development"],
       ],
     },
     {
       name: "Reliable Emergency Donor",
       sub: "A blood donation app for PMI (Indonesian Red Cross) Nias Regency",
       link: "https://github.com/MikeTri05/reliable",
+      bg: "var(--pink)",
+      screen: { src: "/projects/red-home.png", alt: "Reliable Emergency Donor home screen", ratio: "360/640" },
+      splash: { src: "/projects/red-splash.png", alt: "Reliable Emergency Donor splash screen" },
+      icon: { src: "/projects/red-splash.png", size: "290%", pos: "50% 43%", bg: "#fff" },
+      desc: "An Android app for PMI Nias Regency that shares blood donation schedules and reminds donors with push notifications.",
+      tech: ["Flutter", "Dart", "Push notifications"],
+      status: "In development since Mar 2026",
       rows: [
         ["Problem", "PMI needed an easier, more organized way to tell donors about upcoming donation schedules."],
         ["Solution", "An Android app that shares donation schedules and sends push notifications to remind donors, so communication with donors stays simple and regular."],
         ["My role", "App development and team coordination, as our team's final project."],
-        ["Tech", "Flutter, Dart, push notifications"],
-        ["Status", "In development since March 2026"],
       ],
     },
   ],
@@ -530,6 +540,148 @@ function Head({ mood, children }) {
   );
 }
 
+// Grafik kontribusi GitHub (data langsung dari API publik, digambar dengan palet situs)
+const GH_USER = "MikeTri05";
+const GREENS = ["#ECE8F6", "#B7E4C7", "#74C69D", "#40916C", "#1B4332"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function Contributions() {
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState(false);
+  const [tip, setTip] = useState(null);
+  const scroller = useRef(null);
+  useEffect(() => {
+    let dead = false;
+    fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USER}?y=last`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => !dead && setData(d))
+      .catch(() => !dead && setErr(true));
+    return () => { dead = true; };
+  }, []);
+  useEffect(() => {
+    if (data && scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+  }, [data]);
+
+  const profile = `https://github.com/${GH_USER}`;
+  if (err) return <p className="gh-msg">Couldn't load activity right now. <a href={profile} target="_blank" rel="noreferrer">See it on GitHub ↗</a></p>;
+  if (!data) return <div className="gh-card gh-loading" aria-busy="true">Loading GitHub activity…</div>;
+
+  const days = data.contributions;
+  const start = new Date(days[0].date + "T00:00:00").getDay();
+  const C = 12, G = 3, top = 18, left = 30;
+  const weeks = Math.ceil((days.length + start) / 7);
+  const W = left + weeks * (C + G), H = top + 7 * (C + G);
+  const cells = days.map((d, i) => ({ ...d, w: Math.floor((i + start) / 7), r: (i + start) % 7 }));
+  const months = cells.filter((c) => c.date.endsWith("-01") || c === cells[0])
+    .map((c) => ({ x: left + c.w * (C + G), m: MONTHS[Number(c.date.slice(5, 7)) - 1] }))
+    .filter((m, i, a) => i === 0 || m.x - a[i - 1].x > 24);
+  const active = days.filter((d) => d.count).length;
+  const best = days.reduce((a, d) => (d.count > a.count ? d : a), days[0]);
+  let streak = 0;
+  for (let i = days.length - 1; i >= 0 && days[i].count; i--) streak++;
+  const fmt = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  return (
+    <div className="gh-card">
+      <div className="gh-stats">
+        <div><b>{data.total.lastYear}</b><span>contributions in the last year</span></div>
+        <div><b>{active}</b><span>active days</span></div>
+        <div><b>{best.count}</b><span>best day{best.count ? `, ${fmt(best.date)}` : ""}</span></div>
+        <div><b>{streak}</b><span>day streak</span></div>
+      </div>
+      <div className="gh-scroll" ref={scroller}>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", minWidth: W }} role="img" aria-label={`${data.total.lastYear} GitHub contributions in the last year across ${active} active days`}
+          onMouseLeave={() => setTip(null)}>
+          {months.map((m) => <text key={m.x} x={m.x} y="11" className="gh-lbl">{m.m}</text>)}
+          {[[1, "Mon"], [3, "Wed"], [5, "Fri"]].map(([r, n]) => <text key={n} x="0" y={top + r * (C + G) + 10} className="gh-lbl">{n}</text>)}
+          {cells.map((c) => (
+            <rect key={c.date} x={left + c.w * (C + G)} y={top + c.r * (C + G)} width={C} height={C} rx="3"
+              fill={GREENS[c.level]} className="gh-cell"
+              onMouseEnter={(e) => {
+                const b = e.currentTarget.getBoundingClientRect(), p = scroller.current.parentNode.getBoundingClientRect();
+                setTip({ x: b.left - p.left + C / 2, y: b.top - p.top, c });
+              }} />
+          ))}
+        </svg>
+      </div>
+      {tip && (
+        <div className="gh-tip" style={{ left: tip.x, top: tip.y }}>
+          <b>{tip.c.count ? `${tip.c.count} contribution${tip.c.count > 1 ? "s" : ""}` : "No contributions"}</b> on {fmt(tip.c.date)}
+        </div>
+      )}
+      <div className="gh-foot">
+        <a href={profile} target="_blank" rel="noreferrer">@{GH_USER} on GitHub ↗</a>
+        <span className="gh-legend">Less {GREENS.map((g) => <i key={g} style={{ background: g }} />)} More</span>
+      </div>
+    </div>
+  );
+}
+
+// Panggung 3D tiap proyek: layar utama di depan, splash di belakang, ikon aplikasi melayang
+function ProjectStage({ p }) {
+  const tilt = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--rx", `${((e.clientX - r.left) / r.width - 0.5) * 18}deg`);
+    e.currentTarget.style.setProperty("--ry", `${-((e.clientY - r.top) / r.height - 0.5) * 12}deg`);
+  };
+  const untilt = (e) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  };
+  const { screen, splash, icon } = p;
+  return (
+    <div className="pstage" onPointerMove={tilt} onPointerLeave={untilt}>
+      <div className="pscene">
+        <span className="pshadow" aria-hidden="true" />
+        <div className="pphone pback" style={{ aspectRatio: screen.ratio }}>
+          {splash.src ? (
+            <img src={splash.src} alt={splash.alt} loading="lazy" />
+          ) : (
+            <div className="psplash" style={{ background: splash.bg }} aria-hidden="true"><img src={splash.logo} alt="" loading="lazy" /></div>
+          )}
+        </div>
+        <div className="pphone pfront" style={{ aspectRatio: screen.ratio }}>
+          <img src={screen.src} alt={screen.alt} loading="lazy" />
+        </div>
+        <span className="picon" aria-hidden="true"
+          style={{ backgroundImage: `url("${icon.src}")`, backgroundSize: icon.size, backgroundPosition: icon.pos, backgroundColor: icon.bg || "transparent" }} />
+      </div>
+    </div>
+  );
+}
+
+// Kartu proyek ringkas: panggung 3D di atas, detail bisa dibuka
+function ProjectCard({ p }) {
+  const [open, setOpen] = useState(false);
+  const id = `pd-${p.name.replace(/\W+/g, "")}`;
+  return (
+    <article className="project" style={{ background: p.bg }}>
+      {p.screen && <ProjectStage p={p} />}
+      <div className="pinfo">
+        <div className="ptitle">
+          <h3>{p.name}</h3>
+          <span className="pstatus"><i />{p.status}</span>
+        </div>
+        <p className="pdesc">{p.desc}</p>
+        <ul className="ptech">{p.tech.map((x) => <li key={x}>{x}</li>)}</ul>
+        <div className="pact">
+          {p.link && <a className="btn plink" href={p.link} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          <button className="pmore" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+            Details <span aria-hidden="true">▾</span>
+          </button>
+        </div>
+        {open && (
+          <dl id={id} className="pdl">
+            {p.rows.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </article>
+  );
+}
+
 // Footer bertema liang hamster: jam Medan langsung, hamster tidur saat malam di Medan
 const WAVE = "M0 40V22" + Array.from({ length: 24 }, (_, i) => `Q${i * 50 + 25} ${i % 2 ? 4 : 10} ${i * 50 + 50} 22`).join("") + "V40Z";
 
@@ -548,7 +700,7 @@ function Footer({ t }) {
       <svg className="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE} /></svg>
       <div className="foot-in">
         <div className="fbrand">
-          <a href="#top" className="logo"><svg viewBox="0 6 120 80" width="38" aria-hidden="true"><Hamster still /></svg>mikiee.</a>
+          <a href="#top" className="logo"><svg viewBox="0 6 120 80" width="38" aria-hidden="true"><Hamster still /></svg>Mikiee.</a>
           <p className="fname">Michael Tri Patriot Zai</p>
           <p className="ftag">{X.quote}</p>
           <div className="clock">
@@ -668,7 +820,7 @@ export default function App() {
       <Hopper />
 
       <header className="nav">
-        <a href="#top" className="logo"><svg viewBox="0 6 120 80" width="38" aria-hidden="true"><Hamster still /></svg>mikiee.</a>
+        <a href="#top" className="logo"><svg viewBox="0 6 120 80" width="38" aria-hidden="true"><Hamster still /></svg>Mikiee.</a>
         <nav>
           {t.nav.map((n, i) => (
             <a key={n} href={`#${IDS[i]}`} className={active === IDS[i] ? "on" : ""}>{n}</a>
@@ -769,21 +921,10 @@ export default function App() {
         <section id="projects" className="sec">
           <Head mood="run">{t.projT}</Head>
           <div className="projects">
-            {t.projects.map((p, i) => (
-              <article key={p.name} className="project" style={{ background: i % 2 ? "var(--peach)" : "var(--mint)" }}>
-                <div>
-                  <h3>{p.name}</h3>
-                  <p className="sub">{p.sub}</p>
-                  {p.link && <a className="btn plink" href={p.link} target="_blank" rel="noreferrer">View on GitHub</a>}
-                </div>
-                <dl>
-                  {p.rows.map(([k, v]) => (
-                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-                  ))}
-                </dl>
-              </article>
-            ))}
+            {t.projects.map((p) => <ProjectCard key={p.name} p={p} />)}
           </div>
+          <h3 className="sub-h">GitHub activity</h3>
+          <Contributions />
         </section>
 
         <section id="experience" className="sec">
@@ -875,6 +1016,35 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
 .project dt{font-weight:600;margin-bottom:2px}
 .project dd{margin:0;color:var(--muted)}
 .projects{display:grid;gap:28px}
+.projects{grid-template-columns:1fr 1fr;align-items:start}
+.project{grid-template-columns:1fr;gap:6px;padding:10px 22px 24px}
+.project h3{font-size:28px}
+.ptitle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.pstatus{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.75);border:1.5px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+.pstatus i{width:8px;height:8px;border-radius:50%;background:#22A55B;box-shadow:0 0 0 3px rgba(34,165,91,.25)}
+.pdesc{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.55}
+.ptech{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ptech li{background:rgba(255,255,255,.7);padding:3px 11px;border-radius:99px;font-weight:600;font-size:13px}
+.pact{display:flex;align-items:center;gap:10px;margin-top:18px}
+.pact .plink{margin-top:0}
+.pmore{border:0;background:none;font:600 15px 'Figtree',sans-serif;color:var(--ink);cursor:pointer;padding:8px 10px;border-radius:99px}
+.pmore:hover{background:rgba(255,255,255,.6)}
+.pmore span{display:inline-block;transition:transform .2s}
+.pmore[aria-expanded=true] span{transform:rotate(180deg)}
+.pdl{display:grid;gap:12px;margin-top:16px;padding-top:16px;border-top:1.5px dashed rgba(46,26,107,.3);animation:pdin .3s ease-out}
+@keyframes pdin{from{opacity:0;transform:translateY(-6px)}}
+.pstage{position:relative;height:320px;perspective:1100px;--rx:0deg;--ry:0deg}
+.pscene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--rx)) rotateX(var(--ry));transition:transform .25s ease-out}
+.pshadow{position:absolute;left:12%;right:8%;bottom:4px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(46,26,107,.28),transparent);transform:rotateX(70deg) translateZ(-40px)}
+.pphone{position:absolute;width:118px;border:5px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;box-shadow:-14px 24px 34px -16px rgba(46,26,107,.55)}
+.pphone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pphone.pfront{left:42%;top:30px;transform:rotateY(-20deg) rotateX(4deg) translateZ(50px);animation:pfloat 6s ease-in-out infinite}
+@keyframes pfloat{50%{transform:rotateY(-20deg) rotateX(4deg) translateZ(50px) translateY(-12px)}}
+.pphone.pback{left:18%;top:46px;transform:rotateY(-20deg) rotateX(4deg) translateZ(-70px) scale(.92);filter:saturate(.9)}
+.psplash{width:100%;height:100%;display:grid;place-items:center}
+.psplash img{width:46%;height:auto;border-radius:22%}
+.picon{position:absolute;right:6%;top:18px;width:58px;height:58px;border-radius:17px;border:3px solid var(--ink);background-repeat:no-repeat;box-shadow:4px 4px 0 var(--ink);transform:translateZ(120px) rotate(9deg)}
+.project:hover .pphone.pfront{animation-play-state:paused}
 .plink{margin-top:20px;background:#fff;font-size:15px;padding:8px 18px}
 
 .timeline{list-style:none;padding:0 0 0 22px;border-left:3px solid var(--lilac);display:grid;gap:30px}
@@ -995,6 +1165,24 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
 .groove .hopper .note{animation:noteUp 2.4s linear infinite}
 @keyframes noteUp{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--nx),-80px) rotate(20deg)}}
 
+/* ---------- GITHUB ---------- */
+.gh-card{position:relative;background:#fff;border:2px solid var(--ink);border-radius:28px;box-shadow:5px 5px 0 var(--ink);padding:clamp(18px,3vw,28px)}
+.gh-loading,.gh-msg{color:var(--muted)}
+.gh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.gh-stats div{background:var(--bg);border-radius:16px;padding:10px 14px}
+.gh-stats b{display:block;font:800 28px/1.1 'Bricolage Grotesque',sans-serif}
+.gh-stats span{font-size:13px;color:var(--muted)}
+.gh-scroll{overflow-x:auto;padding-bottom:6px}
+.gh-scroll svg{display:block}
+.gh-lbl{font:600 10px 'Figtree',sans-serif;fill:var(--muted)}
+.gh-cell{stroke:rgba(46,26,107,.08);stroke-width:1}
+.gh-cell:hover{stroke:var(--ink);stroke-width:2}
+.gh-tip{position:absolute;transform:translate(-50%,calc(-100% - 8px));background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;z-index:3}
+.gh-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
+.gh-foot a{font-weight:600;color:var(--ink)}
+.gh-legend{display:inline-flex;align-items:center;gap:4px}
+.gh-legend i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(46,26,107,.08)}
+
 /* ---------- HERO 3D ---------- */
 .hero{grid-template-columns:1.1fr 1fr}
 .hero-photo{position:relative;justify-self:center;width:400px;height:400px;perspective:1100px}
@@ -1054,7 +1242,9 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
   .skills{grid-template-columns:1fr}
   .s0,.s1,.s2,.s3{grid-column:auto}
   .project{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr 1fr}
+  .gh-stats{grid-template-columns:1fr 1fr}
   .fbrand,.foot-in .fcol:nth-child(3){grid-column:1/-1}
   .foot-in .fcol:nth-child(3){order:3}
   .foot-bot{padding-right:70px}
