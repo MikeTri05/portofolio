@@ -5,6 +5,7 @@ const LINKS = {
   github: "https://github.com/MikeTri05",
   linkedin: "https://linkedin.com/in/michael-zai",
   email: "mailto:zaimichael4@gmail.com",
+  instagram: "https://www.instagram.com/khaa.17",
 };
 
 const T = {
@@ -12,22 +13,22 @@ const T = {
   hello: "Hi, I'm",
   role: "A mobile app developer who cares about software quality.",
   intro:
-    "Computer Science graduate from Universitas Mikroskil. I build Flutter apps and make sure they can actually be relied on.",
+    "Informatics Engineering graduate from Universitas Mikroskil. I build Flutter apps and make sure they can actually be relied on.",
   cta1: "See my work",
   cta2: "Get in touch",
   sticker: "Open to work",
   aboutT: "About me",
   about: [
-    "I hold a bachelor's degree in Computer Science from Universitas Mikroskil, Medan (2022–2026), with a focus on software engineering, especially mobile development with Dart and Flutter.",
+    "I recently completed my bachelor's degree in Informatics Engineering at Universitas Mikroskil, Medan (2022–2026), with a focus on software engineering, especially mobile development with Dart and Flutter. I'm also an alumnus of Asah led by Dicoding Indonesia, where I built projects as part of a team.",
     "My undergraduate thesis evaluated software quality models, moving from the FURPS framework to modern non-functional requirement methods. That's why I think about quality from the requirements stage, not only at testing time.",
-    "I'm currently looking for a full-time role as a mobile or software developer, while deepening my skills in the web and ERP ecosystem.",
+    "I currently work as a Teaching Assistant at Universitas Mikroskil while looking for a full-time role as a mobile or software developer. Outside of code, I enjoy the gym, badminton, and music.",
   ],
   skillT: "Skills",
   skills: [
     ["Mobile", ["Flutter", "Dart", "Riverpod"]],
     ["Backend & database", ["Firebase", "Supabase", "SQLite (Drift)", "Node.js"]],
-    ["Web", ["React.js", "Node.js"]],
-    ["Software quality", ["Software Testing", "SDLC", "Requirement Analysis"]],
+    ["Web & AI", ["React.js", "Node.js", "AI-assisted development"]],
+    ["Software quality", ["Software Testing", "SDLC", "Requirement Analysis", "UI/UX Understanding"]],
   ],
   projT: "Projects",
   projects: [
@@ -44,27 +45,36 @@ const T = {
     },
     {
       name: "Reliable Emergency Donor",
-      sub: "A mobile app for PMI (Indonesian Red Cross) Hiliweto Gido Village, Nias Regency",
+      sub: "A blood donation app for PMI (Indonesian Red Cross) Nias Regency",
       link: "https://github.com/MikeTri05/reliable",
       rows: [
-        ["Problem", "Finding blood donors in an emergency is slow in rural areas and relies on word of mouth."], // EDIT
-        ["Solution", "An app that connects PMI with donors so urgent needs can be reached faster."], // EDIT
-        ["Tech", "Flutter, Dart"], // EDIT
-        ["Status", "In development since October 2025"],
+        ["Problem", "PMI needed an easier, more organized way to tell donors about upcoming donation schedules."],
+        ["Solution", "An Android app that shares donation schedules and sends push notifications to remind donors, so communication with donors stays simple and regular."],
+        ["My role", "App development and team coordination, as our team's final project."],
+        ["Tech", "Flutter, Dart, push notifications"],
+        ["Status", "In development since March 2026"],
       ],
     },
   ],
   expT: "Experience",
   exp: [
-    ["Teaching Assistant, Computer Science", "Universitas Mikroskil", "Sep 2025 – Sep 2026", "Supported students in Computer Science courses, including a community program to strengthen high school teachers' skills."],
-    ["Marketing Staff", "Mikroskil Esport", "Sep 2025 – Sep 2026", "Handled promotion and communication for the campus esport community."],
-    ["Independent Study", "ASAH by Dicoding", "One semester", "Studied React and Back End JavaScript."],
+    ["Teaching Assistant", "Universitas Mikroskil, Medan", "Sep 2025 – Present", "Help students find, troubleshoot, and debug errors in their code during programming lab sessions. Walk them step by step through the software development process, turning complex technical logic into clear actions. Review their code and logic against functional requirements and good practice. Also took part in a training program for teachers at SMA Dharma Bakti Lubuk Pakam."],
+    ["React & Back-End with AI", "Asah led by Dicoding Indonesia", "Aug 2025 – Jan 2026", "Completed a program focused on app development, back-end programming, and using AI, finishing projects as part of a team."],
+    ["Marketing Staff", "Mikroskil Esport, Medan", "Nov 2022 – Jan 2025", "Coordinated with the team to run activities, shared event information, and helped plan and run events."],
   ],
   certT: "Certificates",
   certs: [
-    "Intro to Software Engineering, RevoU (2025)",
-    "Google I/O Extended Medan, GDG Medan (2025)",
-    "Red Hat System Administration I (RH124) (2024)",
+    "Red Hat System Administration I (RH124), 2024",
+    "HCIA-AI V3.5, Huawei, 2024",
+    "HCIA-Datacom V1.0, Huawei, 2025",
+    "Intro to Software Engineering, RevoU, 2025",
+    "Google I/O Extended Medan, GDG Medan, 2025",
+    "UiPath Agentic Automation: Introduction and Use Case, 2025",
+    "Back-End Fundamentals with JavaScript, Dicoding, 2025",
+    "Web App Fundamentals with React, Dicoding, 2025",
+    "Cloud and Gen AI Basics on AWS, Dicoding, 2025",
+    "TDC Business Plan Competition, 2024",
+    "Certificate of Achievement, Mikroskil Annual Intramural Competition, 2023",
   ],
   contactT: "Let's talk",
   contactP: "Open to full-time roles, contract work, and collaborations.",
@@ -320,6 +330,38 @@ function Wheel() {
   );
 }
 
+// Mockup ponsel 3D yang menampilkan cuplikan aplikasi DompetKu
+function Phone() {
+  const seg = [["#8FD3B6", 45], ["#FFB98A", 30], ["#B9AEF5", 25]];
+  let off = 25;
+  return (
+    <div className="phone-wrap">
+      <div className="phone" role="img" aria-label="DompetKu app preview">
+        <div className="notch" />
+        <div className="ph-top"><b>DompetKu</b><span>Dec</span></div>
+        <div className="ph-bal"><small>Balance</small><strong>Rp 2.450.000</strong></div>
+        <div className="ph-chart">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            {seg.map(([c, v]) => {
+              const el = <circle key={c} cx="21" cy="21" r="15.9" fill="none" stroke={c} strokeWidth="6" strokeDasharray={`${v} ${100 - v}`} strokeDashoffset={off} />;
+              off -= v;
+              return el;
+            })}
+          </svg>
+          <ul>
+            <li><i style={{ background: "#8FD3B6" }} />Food</li>
+            <li><i style={{ background: "#FFB98A" }} />Transport</li>
+            <li><i style={{ background: "#B9AEF5" }} />Other</li>
+          </ul>
+        </div>
+        {[["Salary", "+4.000.000", "in"], ["Lunch", "-35.000", ""], ["Bus", "-20.000", ""]].map(([n, v, k]) => (
+          <div key={n} className="ph-row"><span>{n}</span><b className={k}>{v}</b></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Hamster mengintip dari liang: matanya mengikuti kursor, klik untuk mengagetkannya
 function Peek() {
   const box = useRef(null);
@@ -519,6 +561,7 @@ export default function App() {
     };
   }, [music, kind]);
   const [photoOk, setPhotoOk] = useState(true);
+  const [flip, setFlip] = useState(false);
   const t = T;
   const runner = useRef(null);
   const bpm = file ? TRACK_BPM : kind === "game" ? 140 : 84;
@@ -547,8 +590,8 @@ export default function App() {
     const r = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
-    e.currentTarget.style.setProperty("--rx", `${x * 12}deg`);
-    e.currentTarget.style.setProperty("--ry", `${-y * 12}deg`);
+    e.currentTarget.style.setProperty("--rx", `${x * 16}deg`);
+    e.currentTarget.style.setProperty("--ry", `${-y * 10}deg`);
   };
   const untilt = (e) => {
     e.currentTarget.style.setProperty("--rx", "0deg");
@@ -616,17 +659,38 @@ export default function App() {
             </div>
           </div>
           <div className="hero-photo" onPointerMove={tilt} onPointerLeave={untilt}>
-            <Peek />
-            <div className="arch">
-              {photoOk ? (
-                <img src="/profile.jpeg" alt="Michael Tri Patriot Zai" onError={() => setPhotoOk(false)} />
-              ) : (
-                <span className="initials">MZ</span>
-              )}
+            <div className="scene">
+              <div className="floor" aria-hidden="true" />
+              <div className={`card3d${flip ? " flipped" : ""}`}>
+                <span className="slab sl2" aria-hidden="true" />
+                <span className="slab sl1" aria-hidden="true" />
+                <Peek />
+                <div className="flipper">
+                  <div className="face front">
+                    {photoOk ? (
+                      <img src="/profile.jpeg" alt="Michael Tri Patriot Zai" onError={() => setPhotoOk(false)} />
+                    ) : (
+                      <span className="initials">MZ</span>
+                    )}
+                  </div>
+                  <div className="face back">
+                    <span className="badge">MZ</span>
+                    <b>Michael Tri Patriot Zai</b>
+                    <span>Mobile Developer</span>
+                    <span>Flutter · Dart</span>
+                    <span>Medan, Indonesia</span>
+                    <span className="status"><i />{t.sticker}</span>
+                  </div>
+                </div>
+              </div>
+              <Phone />
+              <span className="chip c1">Flutter</span>
+              <span className="chip c2">Dart</span>
+              <span className="chip c3"><i className="dot" />{t.sticker}</span>
             </div>
-            <span className="chip c1">Flutter</span>
-            <span className="chip c2">Dart</span>
-            <span className="chip c3">{t.sticker}</span>
+            <button className="flipbtn" aria-pressed={flip} onClick={() => setFlip((f) => !f)}>
+              {flip ? "Show photo" : "Flip card"} ↻
+            </button>
             <Wheel />
           </div>
         </section>
@@ -708,6 +772,7 @@ export default function App() {
             <a className="btn solid" href={LINKS.email}>Email</a>
             <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="btn" href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
           </div>
         </section>
       </main>
@@ -753,14 +818,8 @@ h1{font-size:clamp(46px,8vw,92px);font-weight:800}
 .btn:hover{transform:translateY(-2px)}
 .btn.solid{background:var(--ink);color:#fff}
 
-.hero-photo{position:relative;justify-self:center;width:min(100%,340px)}
-.arch{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;background:var(--lilac);overflow:hidden;display:grid;place-items:center}
-.arch img{width:100%;height:100%;object-fit:cover}
 .initials{font:800 80px 'Bricolage Grotesque';color:var(--ink)}
 .chip{position:absolute;padding:8px 16px;border-radius:99px;font-weight:600;font-size:15px;border:2px solid var(--ink);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
-.c1{background:var(--mint);top:14%;left:-14%;transform:rotate(-8deg);animation-delay:.2s}
-.c2{background:var(--butter);top:44%;right:-12%;transform:rotate(7deg);animation-delay:.35s}
-.c3{background:var(--pink);bottom:6%;left:-8%;transform:rotate(-4deg);animation-delay:.5s}
 @keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 
 .sec{padding:56px 0}
@@ -798,7 +857,7 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
 .contact p{color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 
-.wheel{position:absolute;right:-10%;bottom:-6%;width:120px}
+.wheel{position:absolute;right:-30px;bottom:-44px;width:92px}
 .ring{transform-origin:70px 70px;animation:spin 6s linear infinite}
 .hbody{transform-box:fill-box;transform-origin:50% 100%;animation:bob .3s ease-in-out infinite alternate}
 .leg{transform-box:fill-box;transform-origin:center;animation:step .28s ease-in-out infinite alternate}
@@ -815,9 +874,8 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 .seed{position:absolute;top:0;width:11px;height:19px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);opacity:.75;animation:drift linear infinite}
 .seed::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--ink);opacity:.35}
 @keyframes drift{from{transform:translate(0,105vh) rotate(0)}to{transform:translate(var(--sw),-12vh) rotate(360deg)}}
-.arch{position:relative;z-index:1;transform:perspective(700px) rotateY(var(--rx,0deg)) rotateX(var(--ry,0deg));transition:transform .2s}
 .chip,.wheel{z-index:2}
-.peek{position:absolute;left:50%;top:-24%;width:62%;translate:-50% 0;cursor:pointer;z-index:0}
+.peek{position:absolute;left:50%;top:-30%;width:62%;translate:-50% 0;cursor:pointer;transform:translateZ(-4px)}
 .peek svg{display:block;width:100%;overflow:visible}
 .jump{animation:jump .45s ease-out}
 @keyframes jump{30%{transform:translateY(-16px)}60%{transform:translateY(2px) scale(1.04,.96)}}
@@ -881,6 +939,51 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 .groove .hopper .note{animation:noteUp 2.4s linear infinite}
 @keyframes noteUp{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--nx),-80px) rotate(20deg)}}
 
+/* ---------- HERO 3D ---------- */
+.hero{grid-template-columns:1.1fr 1fr}
+.hero-photo{position:relative;justify-self:center;width:400px;height:400px;perspective:1100px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--rx,0deg)) rotateX(var(--ry,0deg));transition:transform .25s ease-out}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:160px;transform:rotateX(78deg) translateZ(-60px);border-radius:50%;background:radial-gradient(closest-side,rgba(185,174,245,.55),transparent),repeating-linear-gradient(90deg,rgba(46,26,107,.14) 0 2px,transparent 2px 28px),repeating-linear-gradient(0deg,rgba(46,26,107,.14) 0 2px,transparent 2px 28px);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.card3d{position:absolute;left:8px;top:70px;width:200px;aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateY(14deg) rotateX(4deg)}
+.slab{position:absolute;inset:0;border-radius:26px;border:2px solid var(--ink)}
+.sl1{background:var(--peach);transform:translate3d(10px,10px,-16px)}
+.sl2{background:var(--mint);transform:translate3d(20px,20px,-32px)}
+.flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.flipped .flipper{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;border:2px solid var(--ink);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 30px -12px rgba(46,26,107,.45)}
+.front{background:var(--lilac);display:grid;place-items:center}
+.front img{width:100%;height:100%;object-fit:cover}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0,transparent 35%);pointer-events:none}
+.back{transform:rotateY(180deg);background:var(--ink);color:#F7F3FF;padding:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.back b{font:800 20px/1.1 'Bricolage Grotesque',sans-serif;margin:6px 0 4px}
+.back span{opacity:.85}
+.badge{width:46px;height:46px;border-radius:14px;background:var(--butter);color:var(--ink);display:grid;place-items:center;font:800 18px 'Bricolage Grotesque';opacity:1!important}
+.status{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;opacity:1!important}
+.status i,.dot{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.3);display:inline-block}
+.dot{margin-right:8px;vertical-align:1px}
+.phone-wrap{position:absolute;right:0;top:8px;width:150px;transform-style:preserve-3d;transform:rotateY(-20deg) rotateX(4deg) translateZ(40px)}
+.phone{aspect-ratio:9/18.5;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:22px 11px 11px;display:flex;flex-direction:column;gap:8px;font-size:10px;box-shadow:-10px 22px 30px -14px rgba(46,26,107,.5),inset 0 0 0 4px #F1ECFF;position:relative;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.notch{position:absolute;top:8px;left:50%;width:40px;height:6px;margin-left:-20px;border-radius:9px;background:var(--ink)}
+.ph-top{display:flex;justify-content:space-between;align-items:center}
+.ph-top b{font:800 12px 'Bricolage Grotesque',sans-serif}
+.ph-top span{background:var(--lilac);border-radius:9px;padding:0 7px;font-weight:600}
+.ph-bal{background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;display:grid}
+.ph-bal small{opacity:.7;font-size:9px}
+.ph-bal strong{font:800 14px 'Bricolage Grotesque',sans-serif}
+.ph-chart{display:flex;align-items:center;gap:8px}
+.ph-chart svg{width:56px;flex:none;transform:rotate(-90deg)}
+.ph-chart ul{list-style:none;padding:0;display:grid;gap:2px}
+.ph-chart i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}
+.ph-row{display:flex;justify-content:space-between;background:#F7F3FF;border-radius:8px;padding:5px 8px}
+.ph-row b{color:#C2410C}.ph-row b.in{color:#15803D}
+.chip{position:absolute}
+.c1{background:var(--mint);top:40px;left:-28px;transform:translateZ(70px) rotate(-8deg);animation-delay:.2s}
+.c2{background:var(--butter);top:200px;right:-36px;transform:translateZ(90px) rotate(7deg);animation-delay:.35s}
+.c3{background:var(--pink);bottom:6px;left:-10px;transform:translateZ(80px) rotate(-4deg);animation-delay:.5s}
+.flipbtn{position:absolute;left:72px;bottom:-40px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 13px 'Figtree',sans-serif;padding:5px 14px;border-radius:99px;cursor:pointer;z-index:3}
+.flipbtn:hover{background:var(--butter)}
+
 @media(max-width:760px){
   .mbtn{font-size:0;gap:0;padding:7px 10px}
   .mbtn.trk{font-size:12px;padding:5px 10px}
@@ -889,8 +992,9 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
   .wheel{width:96px}
   .nav nav{display:none}
   .hero{grid-template-columns:1fr;padding-top:110px}
-  .hero-photo{width:min(78%,300px)}
-  .c1{left:-6%}.c2{right:-6%}.c3{left:-2%}
+  .hero-photo{width:340px;height:330px;scale:.88;transform-origin:top center;margin-bottom:-30px}
+  .card3d{width:180px;top:56px}
+  .phone-wrap{width:130px}
   .skills{grid-template-columns:1fr}
   .s0,.s1,.s2,.s3{grid-column:auto}
   .project{grid-template-columns:1fr}
