@@ -8,109 +8,73 @@ const LINKS = {
 };
 
 const T = {
-  id: {
-    nav: ["Tentang", "Skill", "Proyek", "Pengalaman", "Kontak"],
-    hello: "Halo, aku",
-    role: "Mobile app developer yang peduli kualitas software.",
-    intro:
-      "Fresh graduate Computer Science Universitas Mikroskil. Aku membangun aplikasi Flutter dan memastikan aplikasinya benar-benar bisa diandalkan.",
-    cta1: "Lihat karya",
-    cta2: "Hubungi aku",
-    sticker: "Sedang mengerjakan skripsi",
-    aboutT: "Tentang aku",
-    about: [
-      "Aku lulusan S1 Computer Science di Universitas Mikroskil, Medan (2022–2026), dengan minat di software engineering, terutama pengembangan aplikasi mobile dengan Dart dan Flutter.",
-      "Skripsiku membahas evaluasi model kualitas software: dari framework FURPS menuju metodologi non-functional requirement modern. Itu sebabnya aku suka memikirkan kualitas sejak requirement, bukan hanya saat testing.",
-      "Sekarang aku juga memperdalam ekosistem web dan ERP.",
-    ],
-    skillT: "Skill",
-    skills: [
-      ["Mobile", ["Flutter", "Dart"]],
-      ["Backend & database", ["Firebase", "Supabase", "Node.js"]],
-      ["Web", ["React.js", "Node.js"]],
-      ["Kualitas software", ["Software Testing", "SDLC", "Requirement Analysis"]],
-    ],
-    projT: "Proyek",
-    projName: "Reliable Emergency Donor",
-    projSub: "Aplikasi mobile untuk PMI Desa Hiliweto Gido, Kabupaten Nias",
-    projRows: [
-      ["Masalah", "Mencari pendonor darah saat darurat di desa sering lambat dan bergantung pada kabar dari mulut ke mulut."], // EDIT: sesuaikan dengan kondisi sebenarnya
-      ["Solusi", "Aplikasi yang menghubungkan PMI dengan pendonor sehingga kebutuhan darurat bisa dijangkau lebih cepat."], // EDIT
-      ["Teknologi", "Flutter, Dart"], // EDIT: tambah backend yang dipakai
-      ["Status", "Dalam pengembangan sejak Oktober 2025"],
-    ],
-    expT: "Pengalaman",
-    exp: [
-      ["Teaching Assistant, Computer Science", "Universitas Mikroskil", "Sep 2025 – Sep 2026", "Mendampingi mahasiswa di mata kuliah Computer Science, termasuk kegiatan pengabdian peningkatan kompetensi guru SMA."],
-      ["Staf Marketing", "Mikroskil Esport", "Sep 2025 – Sep 2026", "Mengurus promosi dan komunikasi komunitas esport kampus."],
-      ["Studi Independen", "ASAH by Dicoding", "Satu semester", "Mempelajari React dan Back End JavaScript."],
-    ],
-    certT: "Sertifikat",
-    certs: [
-      "Intro to Software Engineering, RevoU (2025)",
-      "Google I/O Extended Medan, GDG Medan (2025)",
-      "Red Hat System Administration I (RH124) (2024)",
-    ],
-    contactT: "Ayo ngobrol",
-    contactP: "Terbuka untuk peluang kerja, magang, dan kolaborasi.",
-    foot: "Dibuat dengan React.",
-  },
-  en: {
-    nav: ["About", "Skills", "Projects", "Experience", "Contact"],
-    hello: "Hi, I'm",
-    role: "A mobile app developer who cares about software quality.",
-    intro:
-      "Computer Science fresh graduate from Universitas Mikroskil. I build Flutter apps and make sure they can actually be relied on.",
-    cta1: "See my work",
-    cta2: "Get in touch",
-    sticker: "Writing my thesis",
-    aboutT: "About me",
-    about: [
-      "I hold a bachelor's degree in Computer Science from Universitas Mikroskil, Medan (2022–2026), with a focus on software engineering, especially mobile development with Dart and Flutter.",
-      "My thesis evaluates software quality models, moving from the FURPS framework to modern non-functional requirement methods. That's why I think about quality from the requirements stage, not only at testing time.",
-      "I'm also deepening my skills in the web and ERP ecosystem.",
-    ],
-    skillT: "Skills",
-    skills: [
-      ["Mobile", ["Flutter", "Dart"]],
-      ["Backend & database", ["Firebase", "Supabase", "Node.js"]],
-      ["Web", ["React.js", "Node.js"]],
-      ["Software quality", ["Software Testing", "SDLC", "Requirement Analysis"]],
-    ],
-    projT: "Projects",
-    projName: "Reliable Emergency Donor",
-    projSub: "A mobile app for PMI (Indonesian Red Cross) Hiliweto Gido Village, Nias Regency",
-    projRows: [
-      ["Problem", "Finding blood donors in an emergency is slow in rural areas and relies on word of mouth."], // EDIT
-      ["Solution", "An app that connects PMI with donors so urgent needs can be reached faster."], // EDIT
-      ["Tech", "Flutter, Dart"], // EDIT
-      ["Status", "In development since October 2025"],
-    ],
-    expT: "Experience",
-    exp: [
-      ["Teaching Assistant, Computer Science", "Universitas Mikroskil", "Sep 2025 – Sep 2026", "Supporting students in Computer Science courses, including a community program to strengthen high school teachers' skills."],
-      ["Marketing Staff", "Mikroskil Esport", "Sep 2025 – Sep 2026", "Handled promotion and communication for the campus esport community."],
-      ["Independent Study", "ASAH by Dicoding", "One semester", "Studied React and Back End JavaScript."],
-    ],
-    certT: "Certificates",
-    certs: [
-      "Intro to Software Engineering, RevoU (2025)",
-      "Google I/O Extended Medan, GDG Medan (2025)",
-      "Red Hat System Administration I (RH124) (2024)",
-    ],
-    contactT: "Let's talk",
-    contactP: "Open to jobs, internships, and collaborations.",
-    foot: "Built with React.",
-  },
+  nav: ["About", "Skills", "Projects", "Experience", "Contact"],
+  hello: "Hi, I'm",
+  role: "A mobile app developer who cares about software quality.",
+  intro:
+    "Computer Science graduate from Universitas Mikroskil. I build Flutter apps and make sure they can actually be relied on.",
+  cta1: "See my work",
+  cta2: "Get in touch",
+  sticker: "Open to work",
+  aboutT: "About me",
+  about: [
+    "I hold a bachelor's degree in Computer Science from Universitas Mikroskil, Medan (2022–2026), with a focus on software engineering, especially mobile development with Dart and Flutter.",
+    "My undergraduate thesis evaluated software quality models, moving from the FURPS framework to modern non-functional requirement methods. That's why I think about quality from the requirements stage, not only at testing time.",
+    "I'm currently looking for a full-time role as a mobile or software developer, while deepening my skills in the web and ERP ecosystem.",
+  ],
+  skillT: "Skills",
+  skills: [
+    ["Mobile", ["Flutter", "Dart", "Riverpod"]],
+    ["Backend & database", ["Firebase", "Supabase", "SQLite (Drift)", "Node.js"]],
+    ["Web", ["React.js", "Node.js"]],
+    ["Software quality", ["Software Testing", "SDLC", "Requirement Analysis"]],
+  ],
+  projT: "Projects",
+  projects: [
+    {
+      name: "DompetKu",
+      sub: "An offline-first personal finance tracker for everyday spending",
+      link: "https://github.com/MikeTri05/dompetku",
+      rows: [
+        ["Problem", "Keeping track of daily income and expenses is tedious, and most apps need an account or an internet connection."],
+        ["Solution", "A monthly tracker that works fully offline: a balance dashboard, spending by category, a 6-month trend chart, history with filters and swipe-to-delete with undo, and custom categories."],
+        ["Tech", "Flutter, Dart, Riverpod, Drift (SQLite), fl_chart"],
+        ["Status", "In active development"],
+      ],
+    },
+    {
+      name: "Reliable Emergency Donor",
+      sub: "A mobile app for PMI (Indonesian Red Cross) Hiliweto Gido Village, Nias Regency",
+      link: "https://github.com/MikeTri05/reliable",
+      rows: [
+        ["Problem", "Finding blood donors in an emergency is slow in rural areas and relies on word of mouth."], // EDIT
+        ["Solution", "An app that connects PMI with donors so urgent needs can be reached faster."], // EDIT
+        ["Tech", "Flutter, Dart"], // EDIT
+        ["Status", "In development since October 2025"],
+      ],
+    },
+  ],
+  expT: "Experience",
+  exp: [
+    ["Teaching Assistant, Computer Science", "Universitas Mikroskil", "Sep 2025 – Sep 2026", "Supported students in Computer Science courses, including a community program to strengthen high school teachers' skills."],
+    ["Marketing Staff", "Mikroskil Esport", "Sep 2025 – Sep 2026", "Handled promotion and communication for the campus esport community."],
+    ["Independent Study", "ASAH by Dicoding", "One semester", "Studied React and Back End JavaScript."],
+  ],
+  certT: "Certificates",
+  certs: [
+    "Intro to Software Engineering, RevoU (2025)",
+    "Google I/O Extended Medan, GDG Medan (2025)",
+    "Red Hat System Administration I (RH124) (2024)",
+  ],
+  contactT: "Let's talk",
+  contactP: "Open to full-time roles, contract work, and collaborations.",
+  foot: "Built with React.",
 };
 
 const IDS = ["about", "skills", "projects", "experience", "contact"];
 const TINTS = ["var(--mint)", "var(--peach)", "var(--butter)", "var(--pink)"];
 
-const EXTRA = {
-  id: { music: "Musik", quote: "Membangun aplikasi yang berguna, bukan cuma jalan.", stashT: "Isi pipiku", iam: "Bisa kamu andalkan sebagai", roles: ["Flutter developer", "software tester", "pembelajar web"] },
-  en: { music: "Music", quote: "Building apps that are useful, not just running.", stashT: "What's in my cheeks", iam: "You can count on me as a", roles: ["Flutter developer", "software tester", "web learner"] },
-};
+const X = { music: "Music", quote: "Building apps that are useful, not just running.", stashT: "What's in my cheeks", iam: "You can count on me as a", roles: ["Flutter developer", "software tester", "web learner"] };
 const SEEDS = [[6,17,0],[16,26,-9],[28,20,-3],[40,24,-14],[52,18,-6],[63,27,-11],[74,21,-2],[85,25,-8],[94,19,-13]];
 
 /* ---------- MUSIK (dibuat dari kode, tanpa file audio) ---------- */
@@ -374,7 +338,7 @@ function Peek() {
     window.addEventListener("pointermove", move);
     return () => window.removeEventListener("pointermove", move);
   }, []);
-  const says = ["cit cit!", "squeak!", "*nyam nyam*", "halo!"];
+  const says = ["squeak!", "eep!", "*nom nom*", "hi!"];
   const poke = () => {
     squeak();
     setPop((p) => ({ n: p.n + 1, say: says[p.n % says.length] }));
@@ -531,7 +495,6 @@ function Drift() {
 }
 
 export default function App() {
-  const [lang, setLang] = useState("id");
   const [ri, setRi] = useState(0);
   const [music, setMusic] = useState(false);
   const [kind, setKind] = useState("game");
@@ -556,9 +519,8 @@ export default function App() {
     };
   }, [music, kind]);
   const [photoOk, setPhotoOk] = useState(true);
-  const t = T[lang];
+  const t = T;
   const runner = useRef(null);
-  const X = EXTRA[lang];
   const bpm = file ? TRACK_BPM : kind === "game" ? 140 : 84;
   const stash = [...new Set(t.skills.flatMap(([, it]) => it))];
   const stashA = stash.slice(0, 5);
@@ -635,17 +597,10 @@ export default function App() {
           {X.music}
         </button>
         {music && !file && (
-          <button className="mbtn trk" onClick={() => setKind((k) => (k === "game" ? "lofi" : "game"))} title="Ganti lagu / Switch track">
+          <button className="mbtn trk" onClick={() => setKind((k) => (k === "game" ? "lofi" : "game"))} title="Switch track">
             {kind === "game" ? "Game" : "Lo-fi"}
           </button>
         )}
-        <div className="lang" role="group" aria-label="Language">
-          {["id", "en"].map((l) => (
-            <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </div>
       </header>
       <main id="top">
         <section className="hero">
@@ -710,17 +665,22 @@ export default function App() {
 
         <section id="projects" className="sec">
           <Head mood="run">{t.projT}</Head>
-          <article className="project">
-            <div>
-              <h3>{t.projName}</h3>
-              <p className="sub">{t.projSub}</p>
-            </div>
-            <dl>
-              {t.projRows.map(([k, v]) => (
-                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-              ))}
-            </dl>
-          </article>
+          <div className="projects">
+            {t.projects.map((p, i) => (
+              <article key={p.name} className="project" style={{ background: i % 2 ? "var(--peach)" : "var(--mint)" }}>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p className="sub">{p.sub}</p>
+                  {p.link && <a className="btn plink" href={p.link} target="_blank" rel="noreferrer">View on GitHub</a>}
+                </div>
+                <dl>
+                  {p.rows.map(([k, v]) => (
+                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="experience" className="sec">
@@ -782,9 +742,6 @@ a{color:inherit}
 .nav nav{display:flex;gap:20px}
 .nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
 .nav nav a:hover{color:var(--ink)}
-.lang{display:flex;background:var(--lilac);border-radius:99px;padding:3px}
-.lang button{border:0;background:none;font:600 13px 'Figtree';color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
 
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:120px 0 80px}
 .hello{font-weight:600;color:var(--muted);margin-bottom:10px}
@@ -823,6 +780,8 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
 .project dl{display:grid;gap:18px}
 .project dt{font-weight:600;margin-bottom:2px}
 .project dd{margin:0;color:var(--muted)}
+.projects{display:grid;gap:28px}
+.plink{margin-top:20px;background:#fff;font-size:15px;padding:8px 18px}
 
 .timeline{list-style:none;padding:0 0 0 22px;border-left:3px solid var(--lilac);display:grid;gap:30px}
 .timeline li{position:relative}
