@@ -100,7 +100,7 @@ function squeak() {
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
     o.connect(g); g.connect(c.destination);
     o.start(t); o.stop(t + 0.18);
-  } catch (e) {}
+  } catch { /* audio not supported: skip the squeak */ }
 }
 
 // Perangkat suara dasar: nada, kick, snare, hi-hat
