@@ -78,7 +78,13 @@ const T = {
   ],
   contactT: "Let's talk",
   contactP: "Open to full-time roles, contract work, and collaborations.",
-  foot: "Built with React.",
+  foot: "Built with React and plenty of sunflower seeds.",
+  services: [
+    ["Flutter app development", "Android & iOS apps from idea to release"],
+    ["Software testing & QA", "Test plans, bug hunting, and quality checks"],
+    ["Requirement analysis", "Turning needs into clear, testable specs"],
+    ["React web pages", "Landing pages and simple web apps"],
+  ],
 };
 
 const IDS = ["about", "skills", "projects", "experience", "contact"];
@@ -524,6 +530,64 @@ function Head({ mood, children }) {
   );
 }
 
+// Footer bertema liang hamster: jam Medan langsung, hamster tidur saat malam di Medan
+const WAVE = "M0 40V22" + Array.from({ length: 24 }, (_, i) => `Q${i * 50 + 25} ${i % 2 ? 4 : 10} ${i * 50 + 50} 22`).join("") + "V40Z";
+
+function Footer({ t }) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 20000);
+    return () => clearInterval(id);
+  }, []);
+  const time = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+  const hour = Number(time.slice(0, 2));
+  const awake = hour >= 7 && hour < 23;
+  const social = [["Email", LINKS.email], ["GitHub", LINKS.github], ["LinkedIn", LINKS.linkedin], ["Instagram", LINKS.instagram]];
+  return (
+    <footer className="foot">
+      <svg className="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE} /></svg>
+      <div className="foot-in">
+        <div className="fbrand">
+          <a href="#top" className="logo"><svg viewBox="0 6 120 80" width="38" aria-hidden="true"><Hamster still /></svg>mikiee.</a>
+          <p className="fname">Michael Tri Patriot Zai</p>
+          <p className="ftag">{X.quote}</p>
+          <div className="clock">
+            <div className="burrow">
+              <svg viewBox={awake ? "0 0 120 110" : "0 0 130 70"} aria-hidden="true">{awake ? <Hamster still /> : <Sleeper />}</svg>
+            </div>
+            <div>
+              <b>{time} <small>WIB</small></b>
+              <span>Medan, Indonesia · {awake ? "probably awake" : "probably asleep"}</span>
+            </div>
+          </div>
+        </div>
+        <nav className="fcol" aria-label="Footer">
+          <h4>Explore</h4>
+          {t.nav.map((n, i) => <a key={n} href={`#${IDS[i]}`}>{n}</a>)}
+        </nav>
+        <div className="fcol">
+          <h4>What I can help with</h4>
+          <ul className="svc">
+            {t.services.map(([name, desc], i) => (
+              <li key={name}><span className="num">0{i + 1}</span><div><b>{name}</b><small>{desc}</small></div></li>
+            ))}
+          </ul>
+        </div>
+        <div className="fcol">
+          <h4>Find me</h4>
+          {social.map(([n, href]) => (
+            <a key={n} href={href} {...(n === "Email" ? {} : { target: "_blank", rel: "noreferrer" })}>{n} <span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+      </div>
+      <div className="foot-bot">
+        <span>© {now.getFullYear()} Michael Tri Patriot Zai · {t.foot}</span>
+        <button className="totop" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Hop to top <span aria-hidden="true">↑</span></button>
+      </div>
+    </footer>
+  );
+}
+
 // Biji bunga matahari melayang pelan di latar
 function Drift() {
   return (
@@ -563,7 +627,6 @@ export default function App() {
   const [photoOk, setPhotoOk] = useState(true);
   const [flip, setFlip] = useState(false);
   const t = T;
-  const runner = useRef(null);
   const bpm = file ? TRACK_BPM : kind === "game" ? 140 : 84;
   const stash = [...new Set(t.skills.flatMap(([, it]) => it))];
   const stashA = stash.slice(0, 5);
@@ -597,30 +660,6 @@ export default function App() {
     e.currentTarget.style.setProperty("--rx", "0deg");
     e.currentTarget.style.setProperty("--ry", "0deg");
   };
-
-  // Hamster berlari di bawah layar mengikuti scroll (berhenti saat scroll berhenti)
-  useEffect(() => {
-    let timer;
-    let last = 0;
-    const onScroll = () => {
-      const el = runner.current;
-      if (!el) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? window.scrollY / max : 0;
-      el.style.left = `calc((100% - 56px) * ${p})`;
-      el.style.transform = window.scrollY < last ? "scaleX(-1)" : "scaleX(1)";
-      last = window.scrollY;
-      el.dataset.run = "true";
-      clearTimeout(timer);
-      timer = setTimeout(() => (el.dataset.run = "false"), 160);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      clearTimeout(timer);
-    };
-  }, []);
 
   return (
     <div className={`app${music ? " groove" : ""}`} style={{ "--beat": `${60 / bpm}s` }}>
@@ -777,12 +816,8 @@ export default function App() {
         </section>
       </main>
 
-      <footer>{t.foot}</footer>
+      <Footer t={t} />
 
-      <div className="trail" aria-hidden="true" />
-      <svg ref={runner} className="runner" viewBox="0 0 120 110" aria-hidden="true">
-        <Hamster />
-      </svg>
     </div>
   );
 }
@@ -855,7 +890,32 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:28px}
 
 .contact{background:var(--lilac);border-radius:32px;padding:clamp(28px,5vw,56px);margin:40px 0}
 .contact p{color:var(--muted)}
-footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
+.foot{position:relative;background:var(--ink);color:#E9E4FF;border-radius:0 0 32px 32px;margin:70px 0 40px;padding:20px clamp(22px,4vw,48px) 26px}
+.wave{position:absolute;left:0;right:0;top:-39px;width:100%;height:40px;fill:var(--ink)}
+.foot-in{display:grid;grid-template-columns:1.3fr .8fr 1.4fr .9fr;gap:32px;padding:20px 0 30px}
+.foot .logo{color:#fff;font-size:24px}
+.fname{font-weight:600;margin-top:14px;color:#fff}
+.ftag{opacity:.75;font-size:15px;max-width:26ch;margin-top:4px}
+.clock{display:flex;align-items:center;gap:12px;margin-top:20px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:10px 14px;width:max-content;max-width:100%}
+.burrow{width:58px;height:46px;border-radius:50% 50% 12px 12px;background:#4A3290;display:grid;place-items:end center;overflow:hidden;flex:none}
+.burrow svg{width:46px;display:block}
+.clock b{display:block;font:800 22px/1 'Bricolage Grotesque',sans-serif;color:var(--butter)}
+.clock small{font-size:12px;opacity:.8}
+.clock span{font-size:13px;opacity:.8}
+.fcol{display:flex;flex-direction:column;gap:10px}
+.fcol h4{font:600 13px 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--butter);margin-bottom:4px}
+.fcol a{text-decoration:none;opacity:.85;width:max-content;transition:opacity .15s,transform .15s}
+.fcol a:hover{opacity:1;transform:translateX(4px);color:var(--butter)}
+.svc{list-style:none;padding:0;display:grid;gap:12px}
+.svc li{display:flex;gap:12px;align-items:flex-start}
+.num{font:800 12px 'Bricolage Grotesque',sans-serif;background:var(--mint);color:var(--ink);border-radius:8px;padding:3px 7px;margin-top:3px}
+.svc b{display:block;color:#fff;font-weight:600;line-height:1.3}
+.svc small{display:block;opacity:.7;font-size:13px;line-height:1.4;margin-top:2px}
+.num{flex:none;min-width:28px;text-align:center}
+.foot-bot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px dashed rgba(255,255,255,.25);padding-top:20px;font-size:14px;opacity:.9}
+.totop{border:2px solid var(--butter);background:var(--butter);color:var(--ink);font:600 14px 'Figtree',sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer;box-shadow:3px 3px 0 #fff;transition:transform .15s}
+.totop:hover{transform:translateY(-3px)}
+.totop:hover span{display:inline-block;animation:jump .45s ease-out}
 
 .wheel{position:absolute;right:-30px;bottom:-44px;width:92px}
 .ring{transform-origin:70px 70px;animation:spin 6s linear infinite}
@@ -865,10 +925,6 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes step{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.trail{position:fixed;left:0;right:0;bottom:0;height:5px;background:var(--lilac);z-index:5;pointer-events:none}
-.runner{position:fixed;bottom:5px;left:0;width:56px;z-index:6;pointer-events:none}
-.runner .hbody,.runner .leg{animation-play-state:paused}
-.runner[data-run="true"] .hbody,.runner[data-run="true"] .leg{animation-play-state:running}
 
 .drift{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .seed{position:absolute;top:0;width:11px;height:19px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);opacity:.75;animation:drift linear infinite}
@@ -918,7 +974,7 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq{padding:8px 18px;border:2px solid var(--ink);border-radius:99px;font-weight:600;white-space:nowrap}
 
-.hopper{position:fixed;right:16px;bottom:62px;width:84px;z-index:7;visibility:hidden;transform-origin:0 0;cursor:pointer}
+.hopper{position:fixed;right:16px;bottom:20px;width:84px;z-index:7;visibility:hidden;transform-origin:0 0;cursor:pointer}
 .hopper svg{display:block;width:100%;overflow:visible}
 .hopper.land svg{animation:jump .45s ease-out}
 .hopper .say{right:100%;left:auto;top:6px;margin-right:6px}
@@ -987,7 +1043,7 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
 @media(max-width:760px){
   .mbtn{font-size:0;gap:0;padding:7px 10px}
   .mbtn.trk{font-size:12px;padding:5px 10px}
-  .hopper{width:64px;bottom:58px;right:10px}
+  .hopper{width:64px;bottom:14px;right:10px}
   .buddy{width:60px}
   .wheel{width:96px}
   .nav nav{display:none}
@@ -998,6 +1054,10 @@ footer{text-align:center;color:var(--muted);padding:24px 0 40px;font-size:14px}
   .skills{grid-template-columns:1fr}
   .s0,.s1,.s2,.s3{grid-column:auto}
   .project{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .fbrand,.foot-in .fcol:nth-child(3){grid-column:1/-1}
+  .foot-in .fcol:nth-child(3){order:3}
+  .foot-bot{padding-right:70px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 `;
