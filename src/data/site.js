@@ -30,7 +30,7 @@ export const skills = [
   },
   {
     title: 'Software Quality',
-    text: 'Software testing, SDLC and requirement analysis. My thesis focuses on software quality models.',
+    text: 'Software testing, SDLC and requirement analysis. For my thesis I evaluated a real app against ISO/IEC 25010 and black-box testing.',
     color: 'pink',
   },
 ]

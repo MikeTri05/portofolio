@@ -2,6 +2,8 @@
 //
 // Cara menambah proyek: salin satu blok { ... }, ganti isinya, simpan.
 // - live: link hasil deploy. Kosongkan ('') kalau belum online, tombolnya jadi "SOON".
+//   Proyek berstatus 'Completed' tanpa link tidak menampilkan tombol sama sekali.
+// - fullName (opsional): kepanjangan judul, tampil di bawah judul halaman detail saja.
 // - repo: link GitHub. Kosongkan kalau repo-nya privat.
 // - cover / gallery: taruh gambar di folder public/img/projects/ lalu tulis path-nya,
 //   misalnya '/img/projects/pmi-1.webp'. Kosongkan kalau belum ada.
@@ -12,26 +14,39 @@ export const projects = [
   {
     slug: 'reliable-emergency-donor',
     type: 'main',
-    status: 'In progress',
-    title: 'Reliable Emergency Donor',
+    status: 'Completed',
+    title: 'RED',
+    fullName: 'Reliable Emergency Donor',
     client: 'PMI Hiliweto Gido Village, Nias',
-    role: '[Your role on the project]',
+    role: 'Mobile developer: app design, development and testing',
     started: 'October 2025',
     summary:
-      'A mobile app for the Indonesian Red Cross (PMI) in Hiliweto Gido Village, Nias Regency. [One sentence on the problem it solves.]',
-    tech: ['Flutter', 'Dart', '[Backend]'],
+      'An Android app for the Indonesian Red Cross (PMI) in Hiliweto Gido Village, Nias. It sends donors schedule reminders by push notification and replaces the paper donor card with a digital one.',
+    tech: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore'],
     live: '',
     repo: '',
-    cover: '',
-    briefing: '[The problem PMI faced before this app existed, and why it matters to the village.]',
+    cover: '/img/projects/red-home.png',
+    briefing:
+      'PMI in Hiliweto Gido runs regular blood drives, but turnout swings widely: 387 donors in October 2023, only 135 in December 2024. Field observation in 2025 pointed to three causes. Drive schedules spread slowly and unevenly because everything is announced by hand. Paper donor cards get lost or damaged, so donation history is hard to track. And few people donate on a regular basis.',
     objectives: [
-      { title: '[Feature 1]', text: '[Short explanation]' },
-      { title: '[Feature 2]', text: '[Short explanation]' },
-      { title: '[Feature 3]', text: '[Short explanation]' },
-      { title: '[Feature 4]', text: '[Short explanation]' },
+      {
+        title: 'Event reminders',
+        text: 'Donors tap "Remind me" to get a notification the day before a drive, and PMI staff can send a reminder to registered donors.',
+      },
+      {
+        title: '90-day rest notice',
+        text: 'Once a donation is recorded, the donor is automatically notified when they can donate again.',
+      },
+      { title: 'Digital donor card', text: "A unique card ID, verified by PMI staff, showing the donor's blood type." },
+      { title: 'Donation history', text: 'Every past donation and the number of blood bags given.' },
+      {
+        title: 'Admin dashboard',
+        text: 'PMI staff manage events, record donors and blood bags, track stock per blood type, and verify accounts.',
+      },
     ],
-    gallery: [],
-    result: '[What has been achieved, what you learned, and what comes next.]',
+    gallery: ['/img/projects/red-splash.png'],
+    result:
+      'Every black-box test scenario passed. In an ISO/IEC 25010 evaluation, 11 real users (7 donors and 4 PMI staff) rated the app 97.58% across usability, performance, reliability, security and compatibility.',
     color: 'pink',
   },
   {
@@ -48,14 +63,15 @@ export const projects = [
     live: 'https://undangan.khaaworks.com',
     repo: 'https://github.com/MikeTri05/Undangan-Digital',
     cover: '',
-    briefing: '[Why you started this digital invitation service.]',
+    briefing:
+      'Khaa Works is my first step into running my own business. I started with digital invitations because every wedding and event needs one, and I can build, host and deliver the whole thing myself, from template to live link.',
     objectives: [
       { title: 'Template picker', text: 'Clients choose from ready-made invitation templates.' },
       { title: 'Admin dashboard', text: 'Only the owner fills in details and photos, then sends the invitation link to the client.' },
       { title: 'Own domain', text: 'Live at undangan.khaaworks.com.' },
     ],
     gallery: [],
-    result: '[Results so far and what you plan to add.]',
+    result: 'Live at undangan.khaaworks.com and ready to take its first clients.',
     color: 'aqua',
   },
   {
@@ -86,26 +102,34 @@ export const projects = [
   {
     slug: 'dompetku',
     type: 'side',
-    status: 'In progress',
+    status: 'Completed',
     title: 'DompetKu',
     client: 'Personal',
     role: 'Developer',
     started: 'December 2026',
-    summary: 'A monthly money tracker for income and expenses. The first version works fully offline.',
-    tech: ['Flutter', 'Dart'],
+    summary: 'A money tracker for everyday income and expenses. Works fully offline, and syncs to the cloud once you sign in.',
+    tech: ['Flutter', 'Dart', 'Drift (SQLite)', 'Riverpod', 'Firebase'],
     live: '',
     repo: '',
-    cover: '',
-    briefing: '[Why you are building DompetKu.]',
+    cover: '/img/projects/dompetku-home.png',
+    briefing:
+      "Plenty of people still track their money with pen and paper. I'm building DompetKu for them, and for anyone who wants their finances in order: a simple everyday app to record income and expenses without the notebook.",
     objectives: [
-      { title: 'Track income and expenses', text: '[Short explanation]' },
-      { title: 'Monthly summary', text: '[Short explanation]' },
-      { title: 'Offline first', text: 'The first version runs without cloud sync.' },
+      { title: 'Track income and expenses', text: 'Log every transaction by category in a few taps.' },
+      { title: 'Budgets and recurring transactions', text: 'Set monthly budgets, and let regular bills record themselves.' },
+      { title: 'Stats and charts', text: 'See where the money goes each month at a glance.' },
+      { title: 'Offline first, cloud sync', text: "Data lives on the phone and syncs with Firebase when you're signed in." },
+      { title: 'Export and backup', text: 'PDF reports, Excel-ready CSV, and backup files you can restore anytime.' },
+      { title: 'Daily reminder', text: "A gentle nudge to log today's spending." },
     ],
     gallery: [],
-    result: '[Latest status.]',
+    result: 'Complete. Every feature works, both offline and with cloud sync.',
     color: 'sun',
   },
+]
+
+// Disembunyikan sampai KhaaBot dibuat. Pindahkan kembali ke dalam array untuk menampilkannya.
+/*
   {
     slug: 'khaabot',
     type: 'side',
@@ -128,6 +152,6 @@ export const projects = [
     result: '[Latest status.]',
     color: 'pink',
   },
-]
+*/
 
 export const findProject = (slug) => projects.find((p) => p.slug === slug)
