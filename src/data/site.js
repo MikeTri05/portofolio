@@ -1,7 +1,7 @@
 // Data umum situs. Ubah teks di sini, tampilan ikut berubah otomatis.
 
 export const profile = {
-  alias: 'KHAA',
+  alias: 'Khaa',
   name: 'Michael Tri Patriot Zai',
   city: 'Medan, ID',
   tagline: 'Mobile dev. Quality obsessed.',
