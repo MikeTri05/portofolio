@@ -38,6 +38,7 @@ export default function ProjectDetail({ onMenu }) {
         <div>
           <span className="tag tag--pink">{p.type} mission · {p.status}</span>
           <h1 className="detail-hero__title">{p.title}</h1>
+          {p.fullName && <p className="detail-hero__full">{p.fullName}</p>}
           <p className="detail-hero__summary">{p.summary}</p>
           <div className="btn-row">
             <LiveButton project={p} big />

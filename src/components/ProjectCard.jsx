@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 export function LiveButton({ project, big = false }) {
+  if (!project.live && project.status === 'Completed') return null
   if (!project.live)
     return <span className={`btn-chip btn-chip--soon${big ? ' btn-chip--big' : ''}`}>Soon</span>
   return (
