@@ -1,12 +1,39 @@
-# React + Vite
+# KHAA — Portofolio Michael Tri Patriot Zai
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portofolio bertema game open-world. Dibangun dengan React + Vite, tayang di khaaworks.com lewat Vercel.
 
-Currently, two official plugins are available:
+## Menjalankan di komputer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Buka alamat yang muncul di terminal (biasanya http://localhost:5173).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Mengubah isi
+
+Semua teks ada di dua file, kamu tidak perlu menyentuh kode tampilan:
+
+- `src/data/site.js`: profil, kontak, kemampuan, peralatan (tools), riwayat, tip layar loading.
+- `src/data/projects.js`: daftar proyek. Setiap proyek otomatis punya halaman `/missions/<slug>`.
+
+Seluruh teks website berbahasa Inggris. Teks dalam `[kurung siku]` adalah placeholder yang perlu diganti (tulis dalam bahasa Inggris).
+
+## Gambar
+
+- Foto dan latar ada di `public/img/`.
+- Screenshot proyek: taruh di `public/img/projects/`, lalu tulis path-nya di `cover` atau `gallery` pada `projects.js`, misalnya `'/img/projects/pmi-1.webp'`.
+- Mau ganti latar? Timpa `bg-misi.webp`, `bg-riwayat.webp`, atau `bg-telepon.webp` dengan nama yang sama.
+
+## Fitur
+
+- Layar loading (sekali per kunjungan, bisa dilewati)
+- Menu jeda: tombol Esc atau ☰
+- Minimap di pojok kanan bawah, klik titik untuk lompat
+- Aktivitas GitHub diambil otomatis dari akun di `site.js`
+- Halaman detail proyek (/missions/<slug>) dengan rekomendasi misi lainnya dan misi berikutnya
+
+## Update website
+
+Commit dan Sync di VS Code. Vercel membangun ulang otomatis dalam sekitar satu menit.
