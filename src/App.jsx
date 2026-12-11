@@ -11,7 +11,6 @@ export default function App() {
   const [loading, setLoading] = useState(() => !sessionStorage.getItem('khaa-loaded'))
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Esc membuka/menutup menu jeda
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape' && !loading) setMenuOpen((o) => !o)
@@ -20,7 +19,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [loading])
 
-  // Pindah halaman: ke atas, atau ke bagian yang dituju (#misi, dst.)
   useEffect(() => {
     setMenuOpen(false)
     if (location.hash) {
@@ -29,7 +27,6 @@ export default function App() {
     } else {
       window.scrollTo(0, 0)
     }
-    // location.key ikut dipantau supaya klik link ke bagian yang sama tetap menggulir
   }, [location.pathname, location.hash, location.key])
 
   const finishLoading = useCallback(() => {
