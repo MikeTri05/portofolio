@@ -113,7 +113,7 @@ export const projects = [
     repo: '',
     cover: '/img/projects/dompetku-home.png',
     briefing:
-      "Plenty of people still track their money with pen and paper. I'm building DompetKu for them, and for anyone who wants their finances in order: a simple everyday app to record income and expenses without the notebook.",
+      "Plenty of people still track their money with pen and paper. I built DompetKu for them, and for anyone who wants their finances in order: a simple everyday app to record income and expenses without the notebook.",
     objectives: [
       { title: 'Track income and expenses', text: 'Log every transaction by category in a few taps.' },
       { title: 'Budgets and recurring transactions', text: 'Set monthly budgets, and let regular bills record themselves.' },
