@@ -7,6 +7,8 @@
 // - repo: link GitHub. Kosongkan kalau repo-nya privat.
 // - cover / gallery: taruh gambar di folder public/img/projects/ lalu tulis path-nya,
 //   misalnya '/img/projects/pmi-1.webp'. Kosongkan kalau belum ada.
+// - coverStack (opsional): beberapa gambar lebar yang ditumpuk dari atas ke bawah
+//   di bingkai gambar halaman detail, menggantikan cover di halaman itu saja.
 // - type: 'main' untuk misi utama (cuma satu), 'side' untuk misi sampingan.
 // Teks dalam [kurung siku] adalah placeholder yang perlu kamu ganti (dalam bahasa Inggris).
 
@@ -62,7 +64,12 @@ export const projects = [
     tech: ['Web', 'Vercel'],
     live: 'https://undangan.khaaworks.com',
     repo: 'https://github.com/MikeTri05/Undangan-Digital',
-    cover: '',
+    cover: '/img/projects/undangan-desktop.png',
+    coverStack: [
+      '/img/projects/undangan-desktop-template.png',
+      '/img/projects/undangan-desktop.png',
+      '/img/projects/undangan-desktop-fitur.png',
+    ],
     briefing:
       'Khaa Works is my first step into running my own business. I started with digital invitations because every wedding and event needs one, and I can build, host and deliver the whole thing myself, from template to live link.',
     objectives: [
@@ -70,7 +77,13 @@ export const projects = [
       { title: 'Admin dashboard', text: 'Only the owner fills in details and photos, then sends the invitation link to the client.' },
       { title: 'Own domain', text: 'Live at undangan.khaaworks.com.' },
     ],
-    gallery: [],
+    gallery: [
+      '/img/projects/undangan-mobile.png',
+      '/img/projects/undangan-template.png',
+      '/img/projects/undangan-fitur.png',
+      '/img/projects/undangan-cara-pesan.png',
+      '/img/projects/undangan-cta.png',
+    ],
     result: 'Live at undangan.khaaworks.com and ready to take its first clients.',
     color: 'aqua',
   },

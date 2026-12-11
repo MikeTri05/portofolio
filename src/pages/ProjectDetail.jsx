@@ -48,9 +48,17 @@ export default function ProjectDetail({ onMenu }) {
             <Link className="btn btn--ghost" to="/#missions">← All missions</Link>
           </div>
         </div>
-        <div className="detail-hero__media">
-          {p.cover ? <img src={p.cover} alt={`Screenshot of ${p.title}`} /> : <span>Screenshot coming soon</span>}
-        </div>
+        {p.coverStack?.length > 0 ? (
+          <div className="detail-hero__media detail-hero__media--stack">
+            {p.coverStack.map((src, i) => (
+              <img key={src} src={src} alt={`Screenshot of ${p.title}, part ${i + 1}`} />
+            ))}
+          </div>
+        ) : (
+          <div className="detail-hero__media">
+            {p.cover ? <img src={p.cover} alt={`Screenshot of ${p.title}`} /> : <span>Screenshot coming soon</span>}
+          </div>
+        )}
       </section>
 
       <section className="container">
