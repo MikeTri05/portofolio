@@ -107,7 +107,7 @@ export const projects = [
       'Online wedding and event invitations under the Khaa Works brand. Clients pick a template, I set up the rest.',
     tech: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel'],
     live: 'https://undangan.khaaworks.com',
-    repo: 'https://github.com/MikeTri05/Undangan-Digital',
+    repo: '',
     cover: '/img/projects/undangan-desktop.png',
     coverStack: [
       '/img/projects/undangan-desktop-template.png',
@@ -142,7 +142,7 @@ export const projects = [
     summary: "The site you're on right now. An open-world game theme, built with React.",
     tech: ['React', 'Vite', 'Vercel'],
     live: 'https://khaaworks.com',
-    repo: 'https://github.com/MikeTri05/portofolio',
+    repo: '',
     cover: '/img/khaa-portrait.webp',
     briefing:
       'I wanted a portfolio people remember, not just a list of projects. So it plays like a game: a loading screen, a pause menu, a minimap, and projects as missions.',
