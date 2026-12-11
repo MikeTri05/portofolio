@@ -4,9 +4,9 @@ export const profile = {
   alias: 'Khaa',
   name: 'Michael Tri Patriot Zai',
   city: 'Medan, ID',
-  tagline: 'Mobile dev. Quality obsessed.',
+  tagline: 'Mobile & web dev. Quality obsessed.',
   intro:
-    'Computer Science graduate from Universitas Mikroskil. I build Flutter apps and make sure they can actually be relied on.',
+    'Computer Science graduate from Universitas Mikroskil. I build Flutter apps and React web apps, ship them live, and make sure they can actually be relied on.',
   portrait: '/img/khaa-portrait.webp',
   github: 'MikeTri05', // dipakai untuk mengambil aktivitas GitHub secara otomatis
 }
@@ -25,7 +25,7 @@ export const skills = [
   },
   {
     title: 'Web Development',
-    text: 'Websites and web apps with React and Node.js, shipped all the way to a live domain.',
+    text: 'Websites and web apps with React, Next.js and TypeScript, backed by Node.js, Supabase or PostgreSQL, shipped all the way to a live domain.',
     color: 'orange',
   },
   {
@@ -33,22 +33,36 @@ export const skills = [
     text: 'Software testing, SDLC and requirement analysis. For my thesis I evaluated a real app against ISO/IEC 25010 and black-box testing.',
     color: 'pink',
   },
+  {
+    title: 'AI Integration',
+    text: 'Bringing models into real apps: an LSTM failure-risk model running in the browser with TensorFlow.js, and a Gemini-powered copilot kept safe behind a server.',
+    color: 'lilac',
+  },
 ]
 
 // Peralatan (tools). Tambah atau hapus baris sesukamu.
 export const tools = [
   { name: 'Flutter', group: 'Mobile' },
   { name: 'Dart', group: 'Mobile' },
+  { name: 'Riverpod', group: 'Mobile' },
+  { name: 'Drift (SQLite)', group: 'Mobile' },
+  { name: 'React', group: 'Web' },
+  { name: 'Next.js', group: 'Web' },
+  { name: 'JavaScript', group: 'Web' },
+  { name: 'TypeScript', group: 'Web' },
+  { name: 'Tailwind CSS', group: 'Web' },
+  { name: 'Vite', group: 'Web' },
+  { name: 'Node.js', group: 'Backend' },
+  { name: 'Express', group: 'Backend' },
   { name: 'Firebase', group: 'Backend' },
   { name: 'Supabase', group: 'Backend' },
-  { name: 'Node.js', group: 'Backend' },
-  { name: 'React', group: 'Web' },
-  { name: 'JavaScript', group: 'Web' },
-  { name: 'Vite', group: 'Web' },
+  { name: 'PostgreSQL', group: 'Backend' },
+  { name: 'TensorFlow.js', group: 'AI' },
+  { name: 'Gemini API', group: 'AI' },
   { name: 'Git', group: 'Workflow' },
   { name: 'GitHub', group: 'Workflow' },
   { name: 'VS Code', group: 'Workflow' },
-  { name: 'Vercel', group: 'Deploy' },
+  { name: 'Vercel', group: 'Workflow' },
 ]
 
 export const timeline = [

@@ -105,7 +105,7 @@ export const projects = [
     started: 'December 2026',
     summary:
       'Online wedding and event invitations under the Khaa Works brand. Clients pick a template, I set up the rest.',
-    tech: ['Web', 'Vercel'],
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel'],
     live: 'https://undangan.khaaworks.com',
     repo: 'https://github.com/MikeTri05/Undangan-Digital',
     cover: '/img/projects/undangan-desktop.png',

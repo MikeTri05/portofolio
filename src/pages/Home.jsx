@@ -18,7 +18,7 @@ const SECTIONS = [
   { id: 'career', label: 'Career' },
   { id: 'contact', label: 'Contact' },
 ]
-const TOOL_COLOR = { Mobile: 'aqua', Backend: 'orange', Web: 'sun', Workflow: 'pink', Deploy: 'lilac' }
+const TOOL_COLOR = { Mobile: 'aqua', Backend: 'orange', Web: 'sun', AI: 'lilac', Workflow: 'pink' }
 
 export default function Home({ onMenu }) {
   const ids = useMemo(() => SECTIONS.map((s) => s.id), [])
