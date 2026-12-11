@@ -86,7 +86,7 @@ export default function ProjectDetail({ onMenu }) {
         {p.gallery.length > 0 && (
           <div className="story__row">
             <div className="story__label"><span>03</span><h2>Gallery</h2></div>
-            <div className="gallery">
+            <div className={p.galleryWide ? "gallery gallery--wide" : "gallery"}>
               {p.gallery.map((src, i) => (
                 <img key={src} src={src} alt={`${p.title}, screen ${i + 1}`} loading="lazy" />
               ))}

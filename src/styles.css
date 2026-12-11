@@ -232,6 +232,8 @@ h1, h2, h3, p { margin: 0; }
 .objectives strong { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; text-transform: uppercase; margin-bottom: 4px; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .gallery img { aspect-ratio: 9 / 16; object-fit: cover; border: 4px solid var(--ink); outline: 2px solid var(--cream); }
+.gallery--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery--wide img { aspect-ratio: 16 / 10; object-position: top left; }
 .done-banner { margin-top: 72px; background: var(--pink); color: var(--ink); border: 6px solid var(--ink); outline: 3px solid var(--cream); padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .done-banner p { margin-right: auto; font-family: var(--display); font-size: clamp(36px, 5vw, 58px); line-height: 1; text-transform: uppercase; transform: skewX(-8deg); }
 .more-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }

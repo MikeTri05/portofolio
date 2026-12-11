@@ -9,6 +9,8 @@
 //   misalnya '/img/projects/pmi-1.webp'. Kosongkan kalau belum ada.
 // - coverStack (opsional): beberapa gambar lebar yang ditumpuk dari atas ke bawah
 //   di bingkai gambar halaman detail, menggantikan cover di halaman itu saja.
+// - galleryWide (opsional): true kalau gambar gallery lebar (screenshot desktop),
+//   supaya tampil 2 kolom rasio 16:10, bukan dipotong jadi potret 9:16.
 // - type: 'main' untuk misi utama (cuma satu), 'side' untuk misi sampingan.
 // Teks dalam [kurung siku] adalah placeholder yang perlu kamu ganti (dalam bahasa Inggris).
 
@@ -50,6 +52,48 @@ export const projects = [
     result:
       'Every black-box test scenario passed. In an ISO/IEC 25010 evaluation, 11 real users (7 donors and 4 PMI staff) rated the app 97.58% across usability, performance, reliability, security and compatibility.',
     color: 'pink',
+  },
+  {
+    slug: 'maintenx',
+    type: 'side',
+    status: 'Live',
+    title: 'MaintenX',
+    fullName: 'Predictive Maintenance Copilot',
+    client: 'Asah capstone, Team A25-CS057',
+    role: 'Full-stack developer',
+    started: 'December 2025',
+    summary:
+      'A predictive maintenance dashboard for 100 industrial machines. An LSTM model running in the browser scores the failure risk of each machine, and an AI copilot answers questions about the fleet.',
+    tech: ['React', 'TensorFlow.js', 'LSTM', 'Gemini API', 'Recharts', 'Tailwind CSS', 'Vercel'],
+    live: 'https://maintenx-weld.vercel.app',
+    repo: 'https://github.com/MikeTri05/predictive-maintenance-copilot',
+    cover: '/img/projects/maintenx-copilot.png',
+    coverStack: [
+      '/img/projects/maintenx-copilot.png',
+      '/img/projects/maintenx-machines.png',
+      '/img/projects/maintenx-logs.png',
+    ],
+    briefing:
+      'Unplanned machine breakdowns stop production and cost far more than scheduled maintenance. Our capstone team built a copilot for maintenance engineers: it reads hourly sensor data (voltage, rotation, pressure, vibration), predicts which machines are likely to fail, and explains it in plain language.',
+    objectives: [
+      {
+        title: 'Failure risk prediction',
+        text: 'An LSTM model reads the last 30 hours of sensor data per machine and scores its failure risk, right in the browser.',
+      },
+      { title: 'Fleet dashboard', text: 'Critical alerts, overall health, live telemetry charts and a detail panel for every machine.' },
+      { title: 'AI copilot', text: 'Ask questions like "which machine is most at risk?" and get answers based on the current dashboard data.' },
+      { title: 'Machine assets and maintenance logs', text: 'Filter machines by status, and track maintenance tasks by type, priority and status.' },
+    ],
+    gallery: [
+      '/img/projects/maintenx-dashboard.png',
+      '/img/projects/maintenx-copilot.png',
+      '/img/projects/maintenx-machines.png',
+      '/img/projects/maintenx-logs.png',
+    ],
+    galleryWide: true,
+    result:
+      'Live as a static demo, with no database needed. After the program I fixed the model, which had never actually loaded: the risk scores were random. Now it does, and on real pre-failure data it scores 30.6% average risk versus 5.5% for healthy machines.',
+    color: 'aqua',
   },
   {
     slug: 'digital-invitation',
