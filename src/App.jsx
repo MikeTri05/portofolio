@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <>
-      {loading && <LoadingScreen onDone={finishLoading} />}
+      {loading && <LoadingScreen onDone={finishLoading} />} 
       <PauseMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <Routes>
         <Route path="/" element={<Home onMenu={() => setMenuOpen(true)} />} />
