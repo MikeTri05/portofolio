@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Minimap from '../components/Minimap.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
-import ProjectCard, { LiveButton } from '../components/ProjectCard.jsx'
+import ProjectCard from '../components/ProjectCard.jsx'
 import GithubActivity from '../components/GithubActivity.jsx'
-import { profile, skills, tools, timeline, contacts } from '../data/site.js'
+import { profile, profileSheet, certificates, skills, tools, timeline, contacts } from '../data/site.js'
 import { projects } from '../data/projects.js'
 import { useActiveSection, prefersReducedMotion } from '../hooks.js'
 
 const SECTIONS = [
   { id: 'top', label: 'Home' },
+  { id: 'profile', label: 'Profile' },
   { id: 'missions', label: 'Missions' },
   { id: 'skills', label: 'Skills' },
   { id: 'loadout', label: 'Loadout' },
@@ -24,8 +24,6 @@ export default function Home({ onMenu }) {
   const ids = useMemo(() => SECTIONS.map((s) => s.id), [])
   const active = useActiveSection(ids)
   const heroArt = useRef(null)
-  const main = projects.find((p) => p.type === 'main') ?? projects[0]
-  const side = projects.filter((p) => p !== main)
 
   // Parallax ringan pada ilustrasi hero mengikuti mouse
   useEffect(() => {
@@ -62,30 +60,57 @@ export default function Home({ onMenu }) {
         </div>
       </section>
 
+      <section id="profile" className="container block">
+        <SectionTitle sub="Character sheet">Profile</SectionTitle>
+        <div className="sheet">
+          <div className="sheet__panel line-pink">
+            <h3>Bio</h3>
+            <p className="sheet__name">{profile.name}</p>
+            <p>{profileSheet.origin}</p>
+            <p>{profileSheet.headline}</p>
+            <h4>Languages</h4>
+            <ul className="sheet__list">
+              {profileSheet.languages.map((l) => (
+                <li key={l.name}><strong>{l.name}</strong> <span>{l.level}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div className="sheet__panel line-aqua">
+            <h3>Education</h3>
+            <ol className="sheet__edu">
+              {profileSheet.education.map((e) => (
+                <li key={e.school}>
+                  <p className="sheet__meta">{e.period}</p>
+                  <strong>{e.school}</strong>
+                  <p>{e.degree}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="sheet__panel sheet__wide line-sun">
+            <h3>Achievements</h3>
+            <ul className="sheet__certs">
+              {certificates.shown.map((c) => (
+                <li key={c.name}><strong>{c.name}</strong><span>{c.issuer}</span></li>
+              ))}
+            </ul>
+            <p className="sheet__more">
+              + {certificates.moreText}{' '}
+              <a className="link-aqua" href={certificates.allHref} target="_blank" rel="noreferrer">See all on LinkedIn ↗</a>
+            </p>
+          </div>
+          <p className="sheet__off sheet__wide">Off-duty: {profileSheet.hobbies.join(' · ')}</p>
+        </div>
+      </section>
+
       <section id="missions" className="scene">
         <img className="scene__bg" src="/img/bg-misi.webp" alt="" loading="lazy" />
         <div className="scene__shade" />
         <div className="container scene__inner">
-          <SectionTitle sub={`${projects.length} projects · main and side`}>Missions</SectionTitle>
+          <SectionTitle sub={`${projects.length} projects`}>Missions</SectionTitle>
 
-          <article className="main-mission">
-            <div className="main-mission__media">
-              {main.cover ? <img src={main.cover} alt={`Screenshot of ${main.title}`} /> : <span>Screenshot coming soon</span>}
-            </div>
-            <div className="main-mission__body">
-              <span className="tag tag--pink">Main mission · {main.status}</span>
-              <h3>{main.title}</h3>
-              <p>{main.summary}</p>
-              <p className="main-mission__tech">{main.tech.join(' · ')}</p>
-              <div className="btn-row">
-                <LiveButton project={main} big />
-                <Link className="btn btn--dark-outline" to={`/missions/${main.slug}`}>Mission details</Link>
-              </div>
-            </div>
-          </article>
-
-          <div className="side-grid">
-            {side.map((p) => (
+          <div className="side-grid side-grid--three">
+            {projects.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>

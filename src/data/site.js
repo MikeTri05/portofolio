@@ -65,27 +65,64 @@ export const tools = [
   { name: 'Vercel', group: 'Workflow' },
 ]
 
+// Bagian Profile (untuk HRD). Jangan tulis alamat, nomor HP, atau tanggal lahir di sini.
+export const profileSheet = {
+  origin: 'Medan, North Sumatra',
+  headline: 'Informatics graduate, open to work',
+  languages: [
+    { name: 'Indonesian', level: 'Native' },
+    { name: 'English', level: 'Good' },
+  ],
+  education: [
+    { degree: 'Bachelor of Informatics (S1)', school: 'Universitas Mikroskil', period: '2022 – 2026' },
+    { degree: 'High school', school: 'SMA Negeri Unggulan Sukma Nias', period: '2019 – 2022' },
+  ],
+  hobbies: ['Gym', 'Badminton', 'Music'],
+}
+
+// Sertifikat pilihan. moreCount = total sertifikat di CV (22) dikurangi yang ditampilkan.
+export const certificates = {
+  shown: [
+    { name: 'Red Hat System Administration I (RH124)', issuer: 'Red Hat' },
+    { name: 'HCIA-AI V3.5', issuer: 'Huawei' },
+    { name: 'HCIA-Datacom V1.0', issuer: 'Huawei' },
+    { name: 'React & Back-End with AI', issuer: 'Asah by Dicoding' },
+    { name: 'Cloud and Gen AI on AWS', issuer: 'Dicoding' },
+    { name: 'Agentic Automation', issuer: 'UiPath' },
+  ],
+  moreCount: 16,
+  moreText: '16 more certificates from Dicoding, Huawei, Google and others.',
+  allHref: 'https://linkedin.com/in/michael-zai',
+}
+
 export const timeline = [
   {
     chapter: 'Chapter 1',
-    period: 'Sep 2025 – Sep 2026',
-    role: 'Teaching Assistant',
-    place: 'Computer Science, Universitas Mikroskil',
+    period: 'Sep 2025 – Present',
+    role: 'Lecturer Assistant',
+    place: 'Universitas Mikroskil',
     color: 'aqua',
   },
   {
     chapter: 'Chapter 2',
-    period: 'Sep 2025 – Sep 2026',
+    period: 'Aug 2025 – Jan 2026',
+    role: 'Independent Study',
+    place: 'Asah by Dicoding · React & Back-End with AI',
+    color: 'orange',
+  },
+  {
+    chapter: 'Chapter 3',
+    period: 'Nov 2022 – Jan 2025',
     role: 'Marketing Staff',
     place: 'Mikroskil Esport',
     color: 'pink',
   },
   {
-    chapter: 'Chapter 3',
-    period: 'One semester',
-    role: 'Independent Study',
-    place: 'ASAH by Dicoding · React & Back End JavaScript',
-    color: 'orange',
+    chapter: 'Chapter 4',
+    period: '2020 – 2022',
+    role: 'Moonton Student Leader Ambassador (MSL A)',
+    place: 'Moonton · during high school',
+    color: 'lilac',
   },
 ]
 

@@ -5,6 +5,7 @@ import { profile } from '../data/site.js'
 const items = [
   { label: 'Resume', to: null },
   { label: 'Map', to: '/#top' },
+  { label: 'Profile', to: '/#profile' },
   { label: 'Missions', to: '/#missions' },
   { label: 'Skills', to: '/#skills' },
   { label: 'Loadout', to: '/#loadout' },
