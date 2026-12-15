@@ -27,7 +27,7 @@ export function setSoundOn(on) {
 
 let ctx = null
 
-// Bunyi "tik" pendek: nada naik singkat dengan volume pelan
+// Bunyi "tik" lembut: gelombang sinus, nada naik sedikit, masuk dan keluar perlahan tanpa letupan
 export function playClick() {
   try {
     const Ctx = globalThis.AudioContext ?? globalThis.webkitAudioContext
@@ -38,14 +38,15 @@ export function playClick() {
     const t = ctx.currentTime
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
-    osc.type = 'square'
-    osc.frequency.setValueAtTime(660, t)
-    osc.frequency.exponentialRampToValueAtTime(990, t + 0.04)
-    gain.gain.setValueAtTime(0.05, t)
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06)
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(520, t)
+    osc.frequency.exponentialRampToValueAtTime(680, t + 0.05)
+    gain.gain.setValueAtTime(0.0001, t)
+    gain.gain.exponentialRampToValueAtTime(0.04, t + 0.008)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09)
     osc.connect(gain).connect(ctx.destination)
     osc.start(t)
-    osc.stop(t + 0.07)
+    osc.stop(t + 0.1)
   } catch {
     // audio tidak tersedia atau diblokir: diam saja
   }
