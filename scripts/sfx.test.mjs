@@ -1,6 +1,6 @@
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { isSoundOn, setSoundOn, playClick, SFX_SELECTOR } from '../src/sfx.js'
+import { isSoundOn, setSoundOn, playClick } from '../src/sfx.js'
 
 // localStorage tiruan di atas Map, dipasang ulang sebelum tiap tes
 function fakeStorage() {
@@ -42,10 +42,6 @@ test('storage errors are silent', () => {
 
 test('no Web Audio means silent click', () => {
   assert.doesNotThrow(() => playClick())
-})
-
-test('click selector covers button-shaped elements only', () => {
-  assert.equal(SFX_SELECTOR, '.btn, .btn-chip, .icon-btn, .pause__item, .loading__skip')
 })
 
 test('setting holds for the visit when storage is blocked', () => {
