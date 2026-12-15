@@ -16,7 +16,7 @@ export default function ProjectCard({ project }) {
     <article className={`side-card tint-${project.color}`}>
       {project.cover && <img className="side-card__cover" src={project.cover} alt="" loading="lazy" />}
       <span className="side-card__tag">
-        {project.type} mission · {project.status}
+        Mission · {project.status}
       </span>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>

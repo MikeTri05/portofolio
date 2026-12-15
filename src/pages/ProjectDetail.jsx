@@ -36,7 +36,7 @@ export default function ProjectDetail({ onMenu }) {
 
       <section className="container detail-hero">
         <div>
-          <span className="tag tag--pink">{p.type} mission · {p.status}</span>
+          <span className="tag tag--pink">Mission · {p.status}</span>
           <h1 className="detail-hero__title">{p.title}</h1>
           {p.fullName && <p className="detail-hero__full">{p.fullName}</p>}
           <p className="detail-hero__summary">{p.summary}</p>

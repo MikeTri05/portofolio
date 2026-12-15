@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { profile } from '../data/site.js'
 
 const links = [
+  ['profile', 'Profile'],
   ['missions', 'Missions'],
   ['skills', 'Skills'],
   ['loadout', 'Loadout'],
