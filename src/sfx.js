@@ -5,19 +5,23 @@ const KEY = 'khaa-sound'
 
 export const SFX_SELECTOR = '.btn, .btn-chip, .icon-btn, .pause__item, .loading__skip'
 
+// Cadangan di memori bila storage diblokir, supaya setelan tetap berlaku selama kunjungan
+let memory = null
+
 export function isSoundOn() {
   try {
     return globalThis.localStorage?.getItem(KEY) === 'on'
   } catch {
-    return false // storage diblokir (mis. mode privat), anggap mati
+    return memory === true // storage diblokir (mis. mode privat)
   }
 }
 
 export function setSoundOn(on) {
+  memory = on
   try {
     globalThis.localStorage?.setItem(KEY, on ? 'on' : 'off')
   } catch {
-    // storage diblokir: setelan tidak tersimpan, tidak apa-apa
+    // storage diblokir: setelan hanya bertahan di memori
   }
 }
 
@@ -29,7 +33,8 @@ export function playClick() {
     const Ctx = globalThis.AudioContext ?? globalThis.webkitAudioContext
     if (!Ctx) return
     ctx ??= new Ctx()
-    if (ctx.state === 'suspended') ctx.resume()
+    // resume() mengembalikan promise; tangkap penolakannya (iOS juga bisa berstatus 'interrupted')
+    if (ctx.state !== 'running') ctx.resume().catch(() => {})
     const t = ctx.currentTime
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
