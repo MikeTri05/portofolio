@@ -5,6 +5,7 @@ import ProjectDetail from './pages/ProjectDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
 import LoadingScreen from './components/LoadingScreen.jsx'
 import PauseMenu from './components/PauseMenu.jsx'
+import { isSoundOn, playClick, SFX_SELECTOR } from './sfx.js'
 
 export default function App() {
   const location = useLocation()
@@ -18,6 +19,15 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [loading])
+
+  // Bunyi klik untuk elemen berbentuk tombol, hanya bila suara dinyalakan
+  useEffect(() => {
+    const onClick = (e) => {
+      if (isSoundOn() && e.target instanceof Element && e.target.closest(SFX_SELECTOR)) playClick()
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
 
   useEffect(() => {
     setMenuOpen(false)

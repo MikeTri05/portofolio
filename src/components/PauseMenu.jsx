@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { profile } from '../data/site.js'
+import { isSoundOn, setSoundOn } from '../sfx.js'
 
 const items = [
   { label: 'Resume', to: null },
@@ -17,6 +18,7 @@ const items = [
 export default function PauseMenu({ open, onClose }) {
   const first = useRef(null)
   const panel = useRef(null)
+  const [soundOn, setSoundOnState] = useState(isSoundOn)
   useEffect(() => {
     if (!open) return
     // Ingat elemen yang fokus sebelum menu dibuka (biasanya tombol ☰), kembalikan saat ditutup
@@ -45,6 +47,22 @@ export default function PauseMenu({ open, onClose }) {
     }
   }
 
+  // Toggle suara: tidak menutup menu. Bunyi konfirmasi datang dari listener global di App
+  const soundToggle = (
+    <button
+      key="sound"
+      className="pause__item"
+      aria-pressed={soundOn}
+      style={{ '--i': 1 }}
+      onClick={() => {
+        setSoundOn(!soundOn)
+        setSoundOnState(!soundOn)
+      }}
+    >
+      Sound: {soundOn ? 'On' : 'Off'}
+    </button>
+  )
+
   if (!open) return null
   return (
     <div className="pause" role="dialog" aria-modal="true" aria-label="Pause menu" ref={panel} onKeyDown={trapFocus}>
@@ -58,7 +76,7 @@ export default function PauseMenu({ open, onClose }) {
         <nav className="pause__nav">
           {items.map((it, i) =>
             it.to ? (
-              <Link key={it.label} to={it.to} onClick={onClose} className="pause__item" style={{ '--i': i }}>
+              <Link key={it.label} to={it.to} onClick={onClose} className="pause__item" style={{ '--i': i + 1 }}>
                 {it.label}
               </Link>
             ) : (
@@ -66,7 +84,7 @@ export default function PauseMenu({ open, onClose }) {
                 {it.label}
               </button>
             )
-          )}
+          ).flatMap((el, i) => (i === 0 ? [el, soundToggle] : [el]))}
         </nav>
         <p className="pause__hint">ESC · CLOSE MENU</p>
       </div>
