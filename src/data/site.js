@@ -15,6 +15,7 @@ export const contacts = [
   { label: 'Email', value: 'zaimichael4@gmail.com', href: 'mailto:zaimichael4@gmail.com', color: 'pink' },
   { label: 'GitHub', value: '@MikeTri05', href: 'https://github.com/MikeTri05', color: 'aqua' },
   { label: 'LinkedIn', value: 'michael-zai', href: 'https://linkedin.com/in/michael-zai', color: 'sun' },
+  { label: 'Instagram', value: '@khaa.17', href: 'https://www.instagram.com/khaa.17', color: 'lilac' },
 ]
 
 export const skills = [
