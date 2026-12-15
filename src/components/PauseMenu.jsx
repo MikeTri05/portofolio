@@ -54,7 +54,9 @@ export default function PauseMenu({ open, onClose }) {
       className="pause__item"
       aria-pressed={soundOn}
       style={{ '--i': 1 }}
-      onClick={() => {
+      onClick={(e) => {
+        // Safari tidak memfokuskan tombol saat diklik mouse; fokuskan manual agar Tab tetap di dalam menu
+        e.currentTarget.focus()
         setSoundOn(!soundOn)
         setSoundOnState(!soundOn)
       }}
