@@ -31,6 +31,18 @@ export default function PauseMenu({ open, onClose }) {
     }
   }, [open])
 
+  // Setelan suara bisa diubah dari tab lain: baca ulang saat menu dibuka dan saat storage berubah
+  useEffect(() => {
+    if (!open) return
+    const sync = () => setSoundOnState(isSoundOn())
+    const onStorage = (e) => {
+      if (e.key === 'khaa-sound' || e.key === null) sync()
+    }
+    sync()
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [open])
+
   // Tab tetap berputar di dalam menu selama menu terbuka
   const trapFocus = (e) => {
     if (e.key !== 'Tab' || !panel.current) return
