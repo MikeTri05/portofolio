@@ -132,6 +132,37 @@ export const projects = [
     color: 'aqua',
   },
   {
+    slug: 'khaa-kos',
+    type: 'side',
+    status: 'Live',
+    title: 'Khaa Kos',
+    client: 'Khaa Works',
+    role: 'Founder and developer',
+    started: 'December 2026',
+    summary:
+      'A boarding house manager for small kos owners. It tracks rooms and tenants, creates monthly bills automatically, and prepares WhatsApp reminders for anyone who has not paid.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Zod', 'Tailwind CSS', 'Vercel'],
+    live: 'https://kos.khaaworks.com',
+    repo: '',
+    cover: '/img/projects/khaa-kos-desktop.png',
+    briefing:
+      'Many kos owners still keep tenants and payments in a notebook, and chase late rent one chat at a time. Khaa Kos is the second Khaa Works product: a simple app they can run from their phone, free for up to 5 rooms.',
+    objectives: [
+      { title: 'Rooms at a glance', text: 'Every room shows its tenant and whether this month is paid, unpaid, late or empty.' },
+      { title: 'Automatic monthly bills', text: 'Each tenant gets a bill every month at their room price, with a due date the owner sets.' },
+      { title: 'WhatsApp reminders', text: 'Tap "Ingatkan" and the reminder message is already written. The owner just sends it.' },
+      { title: 'Payment records', text: 'Mark a bill paid by cash or transfer, and this month\'s income updates right away.' },
+      {
+        title: 'Secure per-owner data',
+        text: 'Row Level Security in Supabase keeps every owner\'s data private, and the room limit per plan is enforced in the database.',
+      },
+      { title: 'Installable on the phone', text: 'A PWA that can be added to the home screen, with a sidebar layout on desktop.' },
+    ],
+    gallery: [],
+    result: 'Live at kos.khaaworks.com. Free for up to 5 rooms, with paid upgrades for bigger kos.',
+    color: 'sun',
+  },
+  {
     slug: 'khaa-portfolio',
     type: 'side',
     status: 'Live',
