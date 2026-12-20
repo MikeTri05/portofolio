@@ -21,7 +21,6 @@ export default function PauseMenu({ open, onClose }) {
   const [soundOn, setSoundOnState] = useState(isSoundOn)
   useEffect(() => {
     if (!open) return
-    // Ingat elemen yang fokus sebelum menu dibuka (biasanya tombol ☰), kembalikan saat ditutup
     const opener = document.activeElement
     document.body.style.overflow = 'hidden'
     first.current?.focus()
@@ -31,7 +30,6 @@ export default function PauseMenu({ open, onClose }) {
     }
   }, [open])
 
-  // Setelan suara bisa diubah dari tab lain: baca ulang saat menu dibuka dan saat storage berubah
   useEffect(() => {
     if (!open) return
     const sync = () => setSoundOnState(isSoundOn())
@@ -43,7 +41,6 @@ export default function PauseMenu({ open, onClose }) {
     return () => window.removeEventListener('storage', onStorage)
   }, [open])
 
-  // Tab tetap berputar di dalam menu selama menu terbuka
   const trapFocus = (e) => {
     if (e.key !== 'Tab' || !panel.current) return
     const items = panel.current.querySelectorAll('a[href], button')
@@ -59,7 +56,6 @@ export default function PauseMenu({ open, onClose }) {
     }
   }
 
-  // Toggle suara: tidak menutup menu. Bunyi konfirmasi datang dari listener global di App
   const soundToggle = (
     <button
       key="sound"
@@ -67,7 +63,6 @@ export default function PauseMenu({ open, onClose }) {
       aria-pressed={soundOn}
       style={{ '--i': 1 }}
       onClick={(e) => {
-        // Safari tidak memfokuskan tombol saat diklik mouse; fokuskan manual agar Tab tetap di dalam menu
         e.currentTarget.focus()
         setSoundOn(!soundOn)
         setSoundOnState(!soundOn)
