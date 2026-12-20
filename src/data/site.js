@@ -75,11 +75,14 @@ export const tools = [
   { name: 'Firebase', group: 'Backend' },
   { name: 'Supabase', group: 'Backend' },
   { name: 'PostgreSQL', group: 'Backend' },
+  { name: 'XAMPP', group: 'Backend' },
   { name: 'TensorFlow.js', group: 'AI' },
   { name: 'Gemini API', group: 'AI' },
+  { name: 'Jupyter', group: 'AI' },
   { name: 'Git', group: 'Workflow' },
   { name: 'GitHub', group: 'Workflow' },
   { name: 'VS Code', group: 'Workflow' },
+  { name: 'Postman', group: 'Workflow' },
   { name: 'Vercel', group: 'Workflow' },
 ]
 
