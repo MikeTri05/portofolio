@@ -20,11 +20,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [loading])
 
-  // Bunyi klik untuk elemen berbentuk tombol, hanya bila suara dinyalakan.
-  // Listener ini di document, jadi berjalan SETELAH handler onClick React (React 18 menangani event di root).
-  // Toggle Sound bergantung pada urutan ini: setelan sudah berubah saat dibaca di sini,
-  // sehingga menyalakan suara berbunyi sekali dan mematikannya tidak berbunyi.
-  // Handler tombol yang memanggil e.stopPropagation() akan membuat tombol itu senyap.
   useEffect(() => {
     const onClick = (e) => {
       if (isSoundOn() && e.target instanceof Element && e.target.closest(SFX_SELECTOR)) playClick()
