@@ -8,7 +8,7 @@ async function load(user) {
     const cached = JSON.parse(sessionStorage.getItem(CACHE))
     if (cached) return cached
   } catch {
-    sessionStorage.removeItem(CACHE) // cache rusak, ambil ulang
+    sessionStorage.removeItem(CACHE)
   }
   const out = { repos: null, recent: [], languages: [], total: null, activeDays: null, days: [] }
   try {
@@ -22,10 +22,8 @@ async function load(user) {
       out.languages = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6)
     }
   } catch {
-    // jaringan gagal: biarkan kosong, tampil "–"
   }
   try {
-    // Kalender kontribusi publik (layanan pihak ketiga, tanpa token)
     const r = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`)
     if (r.ok) {
       const d = await r.json()
@@ -34,20 +32,15 @@ async function load(user) {
       out.activeDays = out.days.filter((x) => x.count > 0).length
     }
   } catch {
-    // jaringan gagal: biarkan kosong, tampil "–"
   }
-  // Simpan ke cache hanya kalau kedua sumber berhasil, supaya kegagalan sesaat tidak menempel sepanjang sesi
   if (out.repos != null && out.total != null) sessionStorage.setItem(CACHE, JSON.stringify(out))
   return out
 }
 
-// Ambil hari terakhir sehingga hari pertama jatuh di hari Minggu (baris atas grid),
-// jadi setiap baris kalender cocok dengan hari dalam minggu: 52 minggu penuh + minggu berjalan.
 function alignDays(days) {
   if (!days.length) return days
   const dow = (d) => new Date(`${d.date}T00:00:00Z`).getUTCDay()
   const recent = days.slice(-(365 + dow(days[days.length - 1])))
-  // Data kurang dari setahun: isi sel kosong di depan sampai hari Minggu
   const pad = Array.from({ length: dow(recent[0]) }, () => ({ level: 0 }))
   return [...pad, ...recent]
 }
