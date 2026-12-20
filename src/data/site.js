@@ -37,6 +37,11 @@ export const skills = [
     text: 'Bringing models into real apps: an LSTM failure-risk model running in the browser with TensorFlow.js, and a Gemini-powered copilot kept safe behind a server.',
     color: 'lilac',
   },
+  {
+    title: 'UI/UX Design',
+    text: 'Designing screens people understand at a glance, with clear flows, layouts that work on phone and desktop, and a look that fits each product.',
+    color: 'sun',
+  },
 ]
 
 export const tools = [
