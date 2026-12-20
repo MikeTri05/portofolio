@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.jsx'
 import GithubActivity from '../components/GithubActivity.jsx'
 import { profile, profileSheet, certificates, skills, tools, timeline, contacts } from '../data/site.js'
 import { projects } from '../data/projects.js'
+import { toolIcons } from '../data/toolIcons.js'
 import { useActiveSection, prefersReducedMotion } from '../hooks.js'
 
 const SECTIONS = [
@@ -135,7 +136,14 @@ export default function Home({ onMenu }) {
           {tools.map((t) => (
             <li key={t.name} className={`tool line-${TOOL_COLOR[t.group] ?? 'aqua'}`}>
               <span>{t.group}</span>
-              <strong>{t.name}</strong>
+              <strong>
+                {toolIcons[t.name] && (
+                  <svg className="tool__icon" viewBox={toolIcons[t.name].viewBox} aria-hidden="true">
+                    <path d={toolIcons[t.name].d} />
+                  </svg>
+                )}
+                {t.name}
+              </strong>
             </li>
           ))}
         </ul>

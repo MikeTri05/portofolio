@@ -113,7 +113,8 @@ h1, h2, h3, p { margin: 0; }
 .tool { background: var(--night); border: 3px solid var(--ink); outline: 2px solid var(--c); padding: 16px; min-height: 100px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; transition: transform .2s, background .2s; }
 .tool:hover { transform: translateY(-4px); background: #17284a; }
 .tool span { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
-.tool strong { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; }
+.tool strong { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.05; display: flex; align-items: center; gap: 10px; }
+.tool__icon { width: 24px; height: 24px; flex: none; fill: var(--c); }
 
 .gh { background: var(--night); border: 5px solid var(--ink); outline: 3px solid var(--aqua); padding: 28px; }
 .gh__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -254,6 +255,9 @@ h1, h2, h3, p { margin: 0; }
   .btn-row .btn { flex: 1 1 140px; text-align: center; }
         .side-grid, .side-grid--three, .skills, .timeline, .sheet, .sheet__certs, .objectives, .gh__lists { grid-template-columns: 1fr; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool { padding: 14px 12px; }
+  .tool strong { font-size: clamp(17px, 4.7vw, 22px); gap: 8px; }
+  .tool__icon { width: 20px; height: 20px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gh { padding: 18px; }
   .gh__stats { grid-template-columns: 1fr; }
