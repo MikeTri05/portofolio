@@ -42,6 +42,21 @@ export const skills = [
     text: 'Designing screens people understand at a glance, with clear flows, layouts that work on phone and desktop, and a look that fits each product.',
     color: 'sun',
   },
+  {
+    title: 'Backend & Database',
+    text: 'Data that stays safe and in sync: Supabase and PostgreSQL with records kept separate for every owner, and offline-first apps that sync with Firebase.',
+    color: 'aqua',
+  },
+  {
+    title: 'Product Building',
+    text: 'Taking an idea from first sketch to a live product. I founded and built Digital Invitation and Khaa Kos under my own brand, Khaa Works.',
+    color: 'orange',
+  },
+  {
+    title: 'Cloud & Deployment',
+    text: 'Shipping to Vercel on a custom domain, with API keys kept on the server, backed by Red Hat, AWS and Huawei networking courses.',
+    color: 'pink',
+  },
 ]
 
 export const tools = [
