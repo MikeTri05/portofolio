@@ -1,19 +1,3 @@
-// Daftar proyek (misi). Setiap proyek otomatis punya halaman: /missions/<slug>
-//
-// Cara menambah proyek: salin satu blok { ... }, ganti isinya, simpan.
-// - live: link hasil deploy. Kosongkan ('') kalau belum online, tombolnya jadi "SOON".
-//   Proyek berstatus 'Completed' tanpa link tidak menampilkan tombol sama sekali.
-// - fullName (opsional): kepanjangan judul, tampil di bawah judul halaman detail saja.
-// - repo: link GitHub. Kosongkan kalau repo-nya privat.
-// - cover / gallery: taruh gambar di folder public/img/projects/ lalu tulis path-nya,
-//   misalnya '/img/projects/pmi-1.webp'. Kosongkan kalau belum ada.
-// - coverStack (opsional): beberapa gambar lebar yang ditumpuk dari atas ke bawah
-//   di bingkai gambar halaman detail, menggantikan cover di halaman itu saja.
-// - galleryWide (opsional): true kalau gambar gallery lebar (screenshot desktop),
-//   supaya tampil 2 kolom rasio 16:10, bukan dipotong jadi potret 9:16.
-// - type: 'main' untuk misi utama (cuma satu), 'side' untuk misi sampingan.
-// Teks dalam [kurung siku] adalah placeholder yang perlu kamu ganti (dalam bahasa Inggris).
-
 export const projects = [
   {
     slug: 'reliable-emergency-donor',

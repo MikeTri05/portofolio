@@ -1,5 +1,3 @@
-// Data umum situs. Ubah teks di sini, tampilan ikut berubah otomatis.
-
 export const profile = {
   alias: 'Khaa',
   name: 'Michael Tri Patriot Zai',
@@ -8,7 +6,7 @@ export const profile = {
   intro:
     'Computer Science graduate from Universitas Mikroskil. I build Flutter apps and React web apps, ship them live, and make sure they can actually be relied on.',
   portrait: '/img/khaa-portrait.webp',
-  github: 'MikeTri05', // dipakai untuk mengambil aktivitas GitHub secara otomatis
+  github: 'MikeTri05', 
 }
 
 export const contacts = [
@@ -41,7 +39,6 @@ export const skills = [
   },
 ]
 
-// Peralatan (tools). Tambah atau hapus baris sesukamu.
 export const tools = [
   { name: 'Flutter', group: 'Mobile' },
   { name: 'Dart', group: 'Mobile' },
