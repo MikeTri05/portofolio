@@ -1,4 +1,3 @@
-/* ================= KHAA — tema open-world ================= */
 :root {
   --ink: #0b0f1a;
   --night: #101a2e;
@@ -32,13 +31,11 @@ h1, h2, h3, p { margin: 0; }
 .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
 .muted { color: var(--muted); }
 
-/* ---------- tipografi ---------- */
 .eyebrow { font-family: var(--cond); font-weight: 700; font-size: 18px; letter-spacing: 5px; text-transform: uppercase; color: var(--aqua); }
 .tag { display: inline-block; font-family: var(--cond); font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; }
 .tag--pink { background: var(--pink); color: var(--ink); }
 .name-chip { display: inline-block; margin-top: 22px; font-family: var(--display); font-size: clamp(20px, 2.6vw, 34px); line-height: 1.1; text-transform: uppercase; color: var(--ink); background: var(--cream); padding: 6px 14px; transform: skewX(-8deg); }
 
-/* ---------- tombol ---------- */
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn { display: inline-block; font-family: var(--display); font-size: 21px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 13px 24px; border: 3px solid transparent; transition: transform .15s, box-shadow .15s; cursor: pointer; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -53,7 +50,6 @@ h1, h2, h3, p { margin: 0; }
 .btn-chip--big { font-family: var(--display); font-weight: 400; font-size: 20px; padding: 12px 20px; }
 .icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--cream); background: rgba(11, 15, 26, .55); color: var(--cream); cursor: pointer; }
 
-/* ---------- header ---------- */
 .header { position: relative; z-index: 5; border-bottom: 3px solid var(--pink); background: var(--ink); }
 .header--overlay { border-bottom: 0; background: transparent; }
 .header__row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding-top: 18px; padding-bottom: 18px; }
@@ -66,7 +62,6 @@ h1, h2, h3, p { margin: 0; }
 .crumbs a { text-decoration: none; }
 .crumbs__here { color: var(--aqua); }
 
-/* ---------- hero ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; border-bottom: 4px solid var(--pink); display: flex; flex-direction: column; }
 .hero__art { position: absolute; top: 0; right: -12%; width: 124%; height: 100%; object-fit: cover; object-position: 50% 26%; transform: scale(1.06); transition: transform .3s ease-out; will-change: transform; }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,26,.9) 0%, rgba(11,15,26,.55) 32%, rgba(11,15,26,0) 58%), linear-gradient(0deg, rgba(11,15,26,.95) 0%, rgba(11,15,26,0) 30%); }
@@ -78,7 +73,6 @@ h1, h2, h3, p { margin: 0; }
 .hero__tip span, .loading__tip span { font-family: var(--display); font-size: 20px; color: var(--pink); }
 @keyframes slam { from { opacity: 0; transform: skewX(-8deg) scale(1.4); } }
 
-/* ---------- judul bagian ---------- */
 .section-title { position: relative; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 32px; }
 .section-title h2 { font-family: var(--display); font-weight: 400; font-size: clamp(54px, 7vw, 88px); line-height: .9; text-transform: uppercase; transform: skewX(-8deg); text-shadow: 5px 5px 0 var(--pink); }
 .section-title p { font-family: var(--cond); font-weight: 700; font-size: 19px; letter-spacing: 3px; text-transform: uppercase; color: var(--aqua); margin-bottom: 10px; }
@@ -90,14 +84,11 @@ h1, h2, h3, p { margin: 0; }
 .section-title.is-in .section-title__flash { animation: flash 1.6s ease-out; }
 @keyframes flash { 0% { opacity: 0; transform: translateX(-20px); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
-/* ---------- bagian berlatar ---------- */
 .scene { position: relative; overflow: hidden; }
 .scene__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scene__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,26,.92) 0%, rgba(11,15,26,.55) 30%, rgba(11,15,26,.75) 100%); }
 .scene__inner { position: relative; padding-top: 110px; padding-bottom: 110px; }
 .block { padding-top: 100px; padding-bottom: 20px; }
-
-/* ---------- misi ---------- */
 
 .side-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .side-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -112,11 +103,9 @@ h1, h2, h3, p { margin: 0; }
 .side-card__tech { font-family: var(--cond); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--sun); }
 .side-card__actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
 
-/* warna */
 .tint-aqua { --c: var(--aqua); } .tint-pink { --c: var(--pink); } .tint-orange { --c: var(--orange); } .tint-sun { --c: var(--sun); } .tint-lilac { --c: var(--lilac); }
 .line-aqua { --c: var(--aqua); } .line-pink { --c: var(--pink); } .line-orange { --c: var(--orange); } .line-sun { --c: var(--sun); } .line-lilac { --c: var(--lilac); }
 
-/* ---------- kemampuan & peralatan ---------- */
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .skill { background: var(--c); color: var(--ink); border: 5px solid var(--ink); outline: 3px solid var(--cream); padding: 26px; }
 .skill h3 { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.05; text-transform: uppercase; margin-bottom: 10px; }
@@ -126,7 +115,6 @@ h1, h2, h3, p { margin: 0; }
 .tool span { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
 .tool strong { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; }
 
-/* ---------- github ---------- */
 .gh { background: var(--night); border: 5px solid var(--ink); outline: 3px solid var(--aqua); padding: 28px; }
 .gh__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .gh__stat { background: var(--c); color: var(--ink); padding: 18px; }
@@ -146,7 +134,6 @@ h1, h2, h3, p { margin: 0; }
 .gh__recent a:hover { color: var(--aqua); }
 .gh__recent span { color: var(--muted); white-space: nowrap; }
 
-/* ---------- riwayat ---------- */
 .timeline { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .timeline li { border-top: 6px solid var(--c); padding-top: 16px; background: linear-gradient(180deg, rgba(11,15,26,.6), transparent); }
 .timeline__meta { font-family: var(--cond); font-weight: 700; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
