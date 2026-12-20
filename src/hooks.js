@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Menambahkan class "is-in" saat elemen masuk layar (untuk animasi muncul).
 export function useReveal() {
   const ref = useRef(null)
   useEffect(() => {
@@ -21,7 +20,6 @@ export function useReveal() {
   return ref
 }
 
-// Bagian halaman mana yang sedang dilihat.
 export function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0])
   useEffect(() => {
