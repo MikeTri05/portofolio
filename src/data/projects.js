@@ -156,7 +156,7 @@ export const projects = [
     started: 'December 2026',
     summary: "The site you're on right now. An open-world game theme, built with React.",
     tech: ['React', 'Vite', 'Vercel'],
-    live: 'https://khaaworks.com',
+    live: 'https://me.khaaworks.com',
     repo: '',
     cover: '/img/khaa-portrait.webp',
     briefing:
@@ -168,8 +168,7 @@ export const projects = [
       { title: 'GitHub activity', text: 'Pulled live from GitHub every time the page loads.' },
     ],
     gallery: [],
-    result: 'Live at khaaworks.com and linked from my Instagram bio.',
-    color: 'orange',
+    result: 'Live at me.khaaworks.com and linked from my Instagram bio.',    color: 'orange',
   },
   {
     slug: 'dompetku',
