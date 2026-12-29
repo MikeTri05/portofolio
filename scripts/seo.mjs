@@ -1,7 +1,7 @@
 // Fungsi murni untuk meta pratinjau link, sitemap, dan robots.
 // Dipakai oleh scripts/prerender.mjs setelah `vite build`.
 
-export const SITE = 'https://khaaworks.com'
+export const SITE = 'https://me.khaaworks.com'
 
 export const escapeHtml = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

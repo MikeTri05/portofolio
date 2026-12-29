@@ -1,6 +1,6 @@
 # KHAA — Portofolio Michael Tri Patriot Zai
 
-Portofolio bertema game open-world. Dibangun dengan React + Vite, tayang di khaaworks.com lewat Vercel.
+Portofolio bertema game open-world. Dibangun dengan React + Vite, tayang di me.khaaworks.com lewat Vercel.
 
 ## Menjalankan di komputer
 
